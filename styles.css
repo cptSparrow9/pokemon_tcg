@@ -29,6 +29,7 @@ dialog::backdrop { background:#05060abb; backdrop-filter:blur(4px); }
 .card-art { height:360px; display:grid; place-items:center; }
 .chart-panel h2 { margin-bottom:4px; }
 .dialog-price { color:var(--accent); font-size:25px; font-weight:850; }
+.week-delta { color:var(--accent); font-size:13px; font-weight:800; margin-top:8px; }
 canvas { width:100%; height:auto; background:#171a25; border-radius:12px; }
 @media (max-width:760px) {
   header { align-items:start; flex-direction:column; }

@@ -5,6 +5,15 @@ const money = (usd) => {
   return new Intl.NumberFormat("en-CA", { style:"currency", currency:state.currency, maximumFractionDigits:0 }).format(amount);
 };
 
+const weeklyDelta = (card) => {
+  const current = card.history[card.history.length - 1];
+  const previous = card.history[card.history.length - 2];
+  const amount = current - previous;
+  const percent = previous ? amount / previous * 100 : 0;
+  const sign = amount >= 0 ? "+" : "";
+  return { amount, percent, sign };
+};
+
 const artMarkup = (name) => `<div class="art-inner">${name}</div>`;
 
 async function init() {
@@ -24,15 +33,20 @@ async function init() {
 function render() {
   const set = document.querySelector("#set-filter").value;
   const cards = state.data.cards.filter(card => set === "all" || card.set === set);
-  document.querySelector("#cards").innerHTML = cards.map(card => `
+  document.querySelector("#cards").innerHTML = cards.map(card => {
+    const delta = weeklyDelta(card);
+    const convertedDelta = state.currency === "CAD" ? delta.amount * state.data.usdToCad : delta.amount;
+    return `
     <article class="chase-card" data-id="${card.id}">
       <div class="art">${artMarkup(card.name)}</div>
       <div class="info">
         <span class="set-name">${card.set} · ${card.number}</span>
         <h2>${card.name}</h2>
         <span class="price">${money(card.usd)}</span>
+        <div class="week-delta">${delta.sign}${convertedDelta.toFixed(0)} ${state.currency} · ${delta.sign}${delta.percent.toFixed(1)}% vs prior week</div>
       </div>
-    </article>`).join("");
+    </article>`;
+  }).join("");
   document.querySelectorAll(".chase-card").forEach(el => el.addEventListener("click", () => openCard(el.dataset.id)));
 }
 
@@ -41,6 +55,11 @@ function openCard(id) {
   document.querySelector("#dialog-set").textContent = card.set;
   document.querySelector("#dialog-title").textContent = card.name;
   document.querySelector("#dialog-price").textContent = `${money(card.usd)} current (illustrative)`;
+  document.querySelectorAll("#card-dialog .week-delta").forEach(el => el.remove());
+  const delta = weeklyDelta(card);
+  const convertedDelta = state.currency === "CAD" ? delta.amount * state.data.usdToCad : delta.amount;
+  document.querySelector("#dialog-price").insertAdjacentHTML("afterend",
+    `<p class="week-delta">${delta.sign}${convertedDelta.toFixed(0)} ${state.currency} · ${delta.sign}${delta.percent.toFixed(1)}% vs prior week</p>`);
   document.querySelector("#dialog-art").innerHTML = artMarkup(card.name);
   document.querySelector("#card-dialog").showModal();
   drawChart(card.history);

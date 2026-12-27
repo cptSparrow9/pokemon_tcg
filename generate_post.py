@@ -34,6 +34,13 @@ def fit_text(draw, text, max_width, start_size, bold=True):
 card = DATA["cards"][0]
 cad = card["usd"] * DATA["usdToCad"]
 card_image = Image.open(ROOT / card["image"]).convert("RGBA")
+history = card["history"]
+previous_usd = history[-2]
+delta_usd = card["usd"] - previous_usd
+delta_cad = delta_usd * DATA["usdToCad"]
+delta_percent = (delta_usd / previous_usd) * 100
+delta_sign = "+" if delta_usd >= 0 else "-"
+delta_color = "#7ef29a" if delta_usd >= 0 else "#ff6b7a"
 
 
 def resized_card(width):
@@ -56,9 +63,11 @@ draw.text((105, 320), card["name"], font=name_font, fill="#f7f7f2")
 draw.text((105, 445), "ILLUSTRATIVE MARKET VALUE", font=font(24), fill="#aeb3c4")
 draw.text((105, 495), f"${cad:,.0f} CAD", font=font(62, True), fill="#ffffff")
 draw.text((105, 575), f"${card['usd']:,.0f} USD", font=font(38, True), fill="#7ef29a")
+draw.text((105, 665), "VS PRIOR WEEK", font=font(22), fill="#aeb3c4")
+draw.text((105, 705), f"{delta_sign}${abs(delta_usd):,.0f} USD  ·  {delta_sign}{abs(delta_percent):.1f}%",
+          font=font(31, True), fill=delta_color)
 paste_card(post, (650, 250), 300)
 
-history = card["history"]
 plot = (105, 830, 975, 1040)
 min_v, max_v = min(history), max(history)
 pts = []
@@ -76,6 +85,8 @@ post.save(post_path)
 caption = (
     f"{card['name']} is on the Mega-era chase watch.\n\n"
     f"Illustrative value: ${card['usd']:,.0f} USD / ${cad:,.0f} CAD\n"
+    f"Week-over-week: {delta_sign}${abs(delta_usd):,.0f} USD ({delta_sign}{abs(delta_percent):.1f}%) / "
+    f"{delta_sign}${abs(delta_cad):,.0f} CAD\n"
     f"Set: {card['set']}\n\n"
     "Prototype pricing only—card identity and live value should be verified before publishing.\n\n"
     "#PokemonTCG #TCG #MegaEvolution #ChaseCards #TradingCards"
@@ -99,6 +110,11 @@ def reel_frame(progress):
         d.text((105, 650), f"${cad:,.0f} CAD", font=font(66, True), fill="#ffffff")
     if progress > 0.34:
         d.text((105, 770), f"${card['usd']:,.0f} USD", font=font(48, True), fill="#7ef29a")
+    if progress > 0.42:
+        d.text((105, 920), "VS PRIOR WEEK",
+               font=font(24), fill="#aeb3c4")
+        d.text((105, 960), f"{delta_sign}${abs(delta_usd):,.0f} USD · {delta_sign}{abs(delta_percent):.1f}%",
+               font=font(34, True), fill=delta_color)
     if progress > 0.28:
         paste_card(frame, (630, 550), 320)
 
