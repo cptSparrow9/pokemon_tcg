@@ -1,0 +1,37 @@
+:root { color-scheme: dark; --ink:#f7f7f2; --muted:#aeb3c4; --panel:#171a25; --accent:#7ef29a; }
+* { box-sizing:border-box; }
+body { margin:0; background:#0b0d14; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
+header { display:flex; justify-content:space-between; gap:24px; align-items:end; padding:28px 4vw 20px; border-bottom:1px solid #292d3d; }
+h1,h2,p { margin-top:0; }
+h1 { margin-bottom:0; font-size:clamp(34px,5vw,64px); letter-spacing:-.04em; }
+.eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.16em; font-size:12px; font-weight:800; }
+.controls { display:flex; gap:12px; align-items:end; }
+.controls label { color:var(--muted); font-size:12px; }
+select { display:block; margin-top:6px; background:#171a25; color:white; border:1px solid #343849; border-radius:8px; padding:10px 12px; }
+.currency { display:flex; background:#171a25; border-radius:9px; padding:3px; }
+.currency button { border:0; background:transparent; color:var(--muted); padding:8px 10px; border-radius:7px; cursor:pointer; }
+.currency button.active { background:var(--accent); color:#0b0d14; font-weight:800; }
+main { padding:24px 4vw 48px; }
+.notice { color:#d8dbea; background:#202333; border-left:3px solid #ffc857; padding:12px 14px; border-radius:5px; margin-bottom:20px; }
+.card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; }
+.chase-card { background:var(--panel); border:1px solid #292d3d; border-radius:16px; overflow:hidden; cursor:pointer; transition:.2s transform,.2s border-color; }
+.chase-card:hover { transform:translateY(-4px); border-color:#646b87; }
+.chase-card .art { height:300px; display:grid; place-items:center; background:linear-gradient(145deg,#343b66,#171a25); }
+.art-inner { width:170px; height:238px; border:8px solid #dfe4ff; border-radius:12px; background:radial-gradient(circle at 65% 30%,#ffd66b 0 7%,transparent 8%),linear-gradient(155deg,#d84d70,#4a63d8); box-shadow:0 18px 35px #05060a88; display:grid; place-items:center; color:white; font-weight:900; text-align:center; padding:12px; }
+.chase-card .info { padding:16px; }
+.chase-card h2 { font-size:19px; margin:4px 0 12px; }
+.set-name { color:var(--muted); font-size:13px; }
+.price { font-size:24px; font-weight:850; }
+dialog { width:min(1000px,92vw); background:#11141e; color:white; border:1px solid #3b4057; border-radius:18px; padding:24px; }
+dialog::backdrop { background:#05060abb; backdrop-filter:blur(4px); }
+.close { float:right; border:0; background:#292d3d; color:white; width:34px; height:34px; border-radius:50%; font-size:24px; cursor:pointer; }
+.dialog-layout { display:grid; grid-template-columns:260px 1fr; gap:28px; align-items:center; }
+.card-art { height:360px; display:grid; place-items:center; }
+.chart-panel h2 { margin-bottom:4px; }
+.dialog-price { color:var(--accent); font-size:25px; font-weight:850; }
+canvas { width:100%; height:auto; background:#171a25; border-radius:12px; }
+@media (max-width:760px) {
+  header { align-items:start; flex-direction:column; }
+  .dialog-layout { grid-template-columns:1fr; }
+  .card-art { height:300px; }
+}

@@ -1,0 +1,12 @@
+{
+  "usdToCad": 1.36,
+  "currencyNote": "Prototype illustrative conversion rate; replace with a timestamped CAD/USD rate.",
+  "cards": [
+    {"id":"mega-lucario-ex","name":"Mega Lucario ex","set":"Mega Evolution","number":"Illustrative chase","usd":180,"history":[120,138,151,165,172,180],"imageStatus":"placeholder"},
+    {"id":"mega-gardevoir-ex","name":"Mega Gardevoir ex","set":"Mega Evolution","number":"Illustrative chase","usd":140,"history":[95,108,121,115,132,140],"imageStatus":"placeholder"},
+    {"id":"mega-charizard-x-ex","name":"Mega Charizard X ex","set":"Phantasmal Flames","number":"Illustrative chase","usd":320,"history":[220,245,280,267,301,320],"imageStatus":"placeholder"},
+    {"id":"mega-gengar-ex","name":"Mega Gengar ex","set":"Phantasmal Flames","number":"Illustrative chase","usd":210,"history":[150,168,177,195,202,210],"imageStatus":"placeholder"},
+    {"id":"mega-venusaur-ex","name":"Mega Venusaur ex","set":"Mega Evolution","number":"Illustrative chase","usd":160,"history":[105,119,125,143,151,160],"imageStatus":"placeholder"},
+    {"id":"ascended-heroes-chase","name":"Ascended Heroes chase","set":"Ascended Heroes","number":"Identity to verify","usd":250,"history":[180,195,215,205,235,250],"imageStatus":"placeholder"}
+  ]
+}
