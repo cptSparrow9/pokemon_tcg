@@ -33,6 +33,16 @@ def fit_text(draw, text, max_width, start_size, bold=True):
 
 card = DATA["cards"][0]
 cad = card["usd"] * DATA["usdToCad"]
+card_image = Image.open(ROOT / card["image"]).convert("RGBA")
+
+
+def resized_card(width):
+    ratio = width / card_image.width
+    return card_image.resize((width, round(card_image.height * ratio)), Image.Resampling.LANCZOS)
+
+
+def paste_card(canvas, position, width):
+    canvas.paste(resized_card(width), position, resized_card(width))
 
 # 1080 x 1350 Instagram feed post.
 post = Image.new("RGB", (1080, 1350), "#0b0d14")
@@ -41,11 +51,12 @@ draw.rectangle((0, 0, 1080, 150), fill="#7ef29a")
 draw.text((64, 43), "MEGA ERA · CHASE WATCH", font=font(46, True), fill="#0b0d14")
 draw.rounded_rectangle((64, 205, 1016, 1190), 28, fill="#171a25", outline="#343849", width=3)
 draw.text((105, 255), card["set"].upper(), font=font(30, True), fill="#7ef29a")
-name_font = fit_text(draw, card["name"], 850, 64)
+name_font = fit_text(draw, card["name"], 500, 58)
 draw.text((105, 320), card["name"], font=name_font, fill="#f7f7f2")
-draw.text((105, 445), "ILLUSTRATIVE MARKET VALUE", font=font(26), fill="#aeb3c4")
-draw.text((105, 495), f"${cad:,.0f} CAD", font=font(70, True), fill="#ffffff")
-draw.text((105, 580), f"${card['usd']:,.0f} USD", font=font(42, True), fill="#7ef29a")
+draw.text((105, 445), "ILLUSTRATIVE MARKET VALUE", font=font(24), fill="#aeb3c4")
+draw.text((105, 495), f"${cad:,.0f} CAD", font=font(62, True), fill="#ffffff")
+draw.text((105, 575), f"${card['usd']:,.0f} USD", font=font(38, True), fill="#7ef29a")
+paste_card(post, (650, 250), 300)
 
 history = card["history"]
 plot = (105, 830, 975, 1040)
@@ -82,12 +93,14 @@ def reel_frame(progress):
     d.text((105, 315), card["set"].upper(), font=font(32, True), fill="#7ef29a")
     name_font = fit_text(d, card["name"], 850, 72)
     d.text((105, 405), card["name"], font=name_font, fill="#f7f7f2")
-    d.text((105, 575), "ILLUSTRATIVE VALUE", font=font(30), fill="#aeb3c4")
 
     if progress > 0.18:
-        d.text((105, 650), f"${cad:,.0f} CAD", font=font(76, True), fill="#ffffff")
+        d.text((105, 575), "ILLUSTRATIVE VALUE", font=font(30), fill="#aeb3c4")
+        d.text((105, 650), f"${cad:,.0f} CAD", font=font(66, True), fill="#ffffff")
     if progress > 0.34:
         d.text((105, 770), f"${card['usd']:,.0f} USD", font=font(48, True), fill="#7ef29a")
+    if progress > 0.28:
+        paste_card(frame, (630, 550), 320)
 
     if progress > 0.48:
         chart_progress = min(1, (progress - 0.48) / 0.32)

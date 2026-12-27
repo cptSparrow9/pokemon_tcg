@@ -2,7 +2,7 @@
   "usdToCad": 1.36,
   "currencyNote": "Prototype illustrative conversion rate; replace with a timestamped CAD/USD rate.",
   "cards": [
-    {"id":"mega-lucario-ex","name":"Mega Lucario ex","set":"Mega Evolution","number":"Illustrative chase","usd":180,"history":[120,138,151,165,172,180],"imageStatus":"placeholder"},
+    {"id":"mega-lucario-ex","name":"Mega Lucario ex","set":"Mega Evolution","number":"179 · Special Illustration Rare","usd":180,"history":[120,138,151,165,172,180],"image":"assets/mega-lucario-ex-me1-179.png","imageStatus":"verified via Pokémon TCG API","apiId":"me1-179"},
     {"id":"mega-gardevoir-ex","name":"Mega Gardevoir ex","set":"Mega Evolution","number":"Illustrative chase","usd":140,"history":[95,108,121,115,132,140],"imageStatus":"placeholder"},
     {"id":"mega-charizard-x-ex","name":"Mega Charizard X ex","set":"Phantasmal Flames","number":"Illustrative chase","usd":320,"history":[220,245,280,267,301,320],"imageStatus":"placeholder"},
     {"id":"mega-gengar-ex","name":"Mega Gengar ex","set":"Phantasmal Flames","number":"Illustrative chase","usd":210,"history":[150,168,177,195,202,210],"imageStatus":"placeholder"},

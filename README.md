@@ -26,6 +26,8 @@ Outputs:
 
 The Reel requires `ffmpeg`.
 
+The Mega Lucario ex image is sourced from the Pokémon TCG API/Pokémon TCG Developers image CDN for card `me1-179` and is stored locally in `assets/`. Card artwork and trademarks belong to their respective owners. Verify usage rights and card identity before publishing.
+
 ## Data status
 
 `data.json` contains clearly labeled illustrative seed data. Card identities, set assignments, prices, and card images must be verified against a selected live source before publication. The app is not financial or investment advice.
