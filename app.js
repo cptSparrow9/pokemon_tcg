@@ -62,29 +62,61 @@ function openCard(id) {
     `<p class="week-delta">${delta.sign}${convertedDelta.toFixed(0)} ${state.currency} · ${delta.sign}${delta.percent.toFixed(1)}% vs prior week</p>`);
   document.querySelector("#dialog-art").innerHTML = artMarkup(card.name);
   document.querySelector("#card-dialog").showModal();
-  drawChart(card.history);
+  drawChart(card.history, state.data.historyLabels || []);
 }
 
-function drawChart(history) {
+function drawChart(history, labels) {
   const canvas = document.querySelector("#price-chart");
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0,0,canvas.width,canvas.height);
   const values = history.map(value => state.currency === "CAD" ? value * state.data.usdToCad : value);
-  const pad = 45;
-  const min = Math.min(...values) * .9;
-  const max = Math.max(...values) * 1.05;
+  const left = 72, right = 35, top = 55, bottom = 70;
+  const chartWidth = canvas.width-left-right;
+  const chartHeight = canvas.height-top-bottom;
+  const rawMin = Math.min(...values), rawMax = Math.max(...values);
+  const min = rawMin - (rawMax-rawMin)*.15;
+  const max = rawMax + (rawMax-rawMin)*.15;
+
+  ctx.fillStyle="#aeb3c4"; ctx.font="18px sans-serif"; ctx.textAlign="left";
+  ctx.fillText(`${state.currency} · illustrative`, left, 28);
   ctx.strokeStyle="#343849"; ctx.lineWidth=1;
-  ctx.beginPath(); ctx.moveTo(pad,pad); ctx.lineTo(pad,canvas.height-pad); ctx.lineTo(canvas.width-pad,canvas.height-pad); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(left,top); ctx.lineTo(left,canvas.height-bottom); ctx.lineTo(canvas.width-right,canvas.height-bottom); ctx.stroke();
+
+  ctx.textAlign="right";
+  for (let i=0;i<5;i++) {
+    const value=min+(max-min)*i/4;
+    const y=canvas.height-bottom-i*chartHeight/4;
+    ctx.fillStyle="#343849"; ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(canvas.width-right,y); ctx.stroke();
+    ctx.fillStyle="#aeb3c4"; ctx.fillText(`${Math.round(value)}`,left-10,y+6);
+  }
+
   ctx.strokeStyle="#7ef29a"; ctx.lineWidth=5; ctx.lineJoin="round";
   ctx.beginPath();
   values.forEach((value,i) => {
-    const x=pad+i*(canvas.width-2*pad)/(values.length-1);
-    const y=canvas.height-pad-(value-min)/(max-min)*(canvas.height-2*pad);
+    const x=left+i*chartWidth/(values.length-1);
+    const y=canvas.height-bottom-(value-min)/(max-min)*chartHeight;
     i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
   });
   ctx.stroke();
-  ctx.fillStyle="#aeb3c4"; ctx.font="20px sans-serif";
-  ctx.fillText(`${state.currency} (illustrative)`,pad,28);
+
+  ctx.fillStyle="#7ef29a";
+  values.forEach((value,i) => {
+    const x=left+i*chartWidth/(values.length-1);
+    const y=canvas.height-bottom-(value-min)/(max-min)*chartHeight;
+    ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill();
+  });
+
+  ctx.fillStyle="#aeb3c4"; ctx.font="16px sans-serif"; ctx.textAlign="center";
+  values.forEach((value,i) => {
+    const x=left+i*chartWidth/(values.length-1);
+    const label=(labels[i] || `Week ${i+1}`).replace(" weeks ago","w").replace(" week ago","w").replace("This week","Now");
+    ctx.fillText(label,x,canvas.height-35);
+  });
+  ctx.textAlign="left";
+  ctx.fillStyle="#f7f7f2"; ctx.font="bold 18px sans-serif";
+  ctx.fillText(`Start ${values[0].toFixed(0)} ${state.currency}`, left, canvas.height-8);
+  ctx.textAlign="right";
+  ctx.fillText(`Latest ${values.at(-1).toFixed(0)} ${state.currency}`, canvas.width-right, canvas.height-8);
 }
 
 document.querySelector("#card-dialog").addEventListener("click", event => {

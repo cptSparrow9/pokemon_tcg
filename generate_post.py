@@ -68,16 +68,26 @@ draw.text((105, 705), f"{delta_sign}${abs(delta_usd):,.0f} USD  ·  {delta_sign}
           font=font(31, True), fill=delta_color)
 paste_card(post, (650, 250), 300)
 
-plot = (105, 830, 975, 1040)
+draw.text((105, 785), "6-WEEK TREND · USD", font=font(24, True), fill="#aeb3c4")
+plot = (190, 830, 975, 1040)
 min_v, max_v = min(history), max(history)
 pts = []
 for i, value in enumerate(history):
     x = plot[0] + i * (plot[2] - plot[0]) / (len(history) - 1)
     y = plot[3] - (value - min_v) / (max_v - min_v or 1) * (plot[3] - plot[1])
     pts.append((x, y))
+draw.line([(plot[0], plot[3]), (plot[2], plot[3])], fill="#343849", width=2)
+draw.line([(plot[0], plot[1]), (plot[0], plot[3])], fill="#343849", width=2)
 draw.line(pts, fill="#7ef29a", width=8, joint="curve")
-for x, y in pts:
+for i, (x, y) in enumerate(pts):
     draw.ellipse((x - 8, y - 8, x + 8, y + 8), fill="#7ef29a")
+    draw.text((x - 28, y - 32), f"${history[i]:,.0f}", font=font(18, True), fill="#f7f7f2")
+for i, label in enumerate(DATA["historyLabels"]):
+    x = plot[0] + i * (plot[2] - plot[0]) / (len(history) - 1)
+    draw.text((x - 38, 1055), label.replace(" weeks ago", "w").replace(" week ago", "w").replace("This week", "Now"),
+              font=font(15), fill="#aeb3c4")
+draw.text((105, 815), f"${max_v:,.0f}", font=font(18), fill="#aeb3c4")
+draw.text((105, 1025), f"${min_v:,.0f}", font=font(18), fill="#aeb3c4")
 draw.text((64, 1260), "Illustrative data · verify identities and prices", font=font(22), fill="#aeb3c4")
 post_path = OUT / "tcg-chase-post.png"
 post.save(post_path)
@@ -120,10 +130,13 @@ def reel_frame(progress):
 
     if progress > 0.48:
         chart_progress = min(1, (progress - 0.48) / 0.32)
-        plot = (105, 1080, 975, 1395)
+        d.text((105, 1025), "6-WEEK TREND · USD", font=font(24, True), fill="#aeb3c4")
+        plot = (190, 1080, 975, 1395)
         count = max(2, int(len(history) * chart_progress))
         visible = history[:count]
         min_v, max_v = min(history), max(history)
+        d.line([(plot[0], plot[3]), (plot[2], plot[3])], fill="#343849", width=3)
+        d.line([(plot[0], plot[1]), (plot[0], plot[3])], fill="#343849", width=3)
         pts = []
         for i, value in enumerate(visible):
             x = plot[0] + i * (plot[2] - plot[0]) / (len(history) - 1)
@@ -132,7 +145,12 @@ def reel_frame(progress):
         d.line(pts, fill="#7ef29a", width=9, joint="curve")
         for x, y in pts:
             d.ellipse((x - 9, y - 9, x + 9, y + 9), fill="#7ef29a")
-        d.text((105, 1450), "Illustrative trend", font=font(28), fill="#aeb3c4")
+        d.text((105, 1070), f"${max_v:,.0f}", font=font(18), fill="#aeb3c4")
+        d.text((105, 1380), f"${min_v:,.0f}", font=font(18), fill="#aeb3c4")
+        for i, label in enumerate(DATA["historyLabels"][:count]):
+            x = plot[0] + i * (plot[2] - plot[0]) / (len(history) - 1)
+            d.text((x - 32, 1410), label.replace(" weeks ago", "w").replace(" week ago", "w").replace("This week", "Now"),
+                   font=font(14), fill="#aeb3c4")
 
     if progress > 0.82:
         d.rounded_rectangle((105, 1510, 975, 1580), 20, fill="#7ef29a")

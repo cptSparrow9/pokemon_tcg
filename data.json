@@ -1,6 +1,7 @@
 {
   "usdToCad": 1.36,
   "currencyNote": "Prototype illustrative conversion rate; replace with a timestamped CAD/USD rate.",
+  "historyLabels": ["5 weeks ago", "4 weeks ago", "3 weeks ago", "2 weeks ago", "1 week ago", "This week"],
   "cards": [
     {"id":"mega-lucario-ex","name":"Mega Lucario ex","set":"Mega Evolution","number":"179 · Special Illustration Rare","usd":180,"history":[120,138,151,165,172,180],"image":"assets/mega-lucario-ex-me1-179.png","imageStatus":"verified via Pokémon TCG API","apiId":"me1-179"},
     {"id":"mega-gardevoir-ex","name":"Mega Gardevoir ex","set":"Mega Evolution","number":"Illustrative chase","usd":140,"history":[95,108,121,115,132,140],"imageStatus":"placeholder"},
