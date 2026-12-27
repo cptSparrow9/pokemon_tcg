@@ -1,6 +1,6 @@
 # TCG Chase Tracker
 
-Prototype tracker for Pokémon TCG Mega-era chase cards, with CAD/USD views, set filtering, value charts, and an Instagram 1080px post generator.
+Instagram-first prototype for Pokémon TCG Mega-era chase cards. The main deliverables are a 1080 × 1350 feed post, a 1080 × 1920 animated Reel, and an Instagram caption. CAD/USD tracking and the web dashboard are supporting tools.
 
 ## Run locally
 
@@ -12,13 +12,19 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000`.
 
-Generate the prototype Instagram image:
+Generate the prototype feed post, Reel, and caption:
 
 ```bash
 python3 generate_post.py
 ```
 
-The output is `out/tcg-chase-post.png`.
+Outputs:
+
+- `out/tcg-chase-post.png`
+- `out/tcg-chase-reel.mp4`
+- `out/tcg-chase-caption.txt`
+
+The Reel requires `ffmpeg`.
 
 ## Data status
 

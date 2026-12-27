@@ -1,9 +1,13 @@
 import json
+import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).parent
-data = json.loads((ROOT / "data.json").read_text())
+DATA = json.loads((ROOT / "data.json").read_text())
+OUT = ROOT / "out"
+OUT.mkdir(exist_ok=True)
+
 
 def font(size, bold=False):
     candidates = [
@@ -15,34 +19,115 @@ def font(size, bold=False):
             return ImageFont.truetype(path, size)
     return ImageFont.load_default()
 
-card = data["cards"][0]
-cad = card["usd"] * data["usdToCad"]
-img = Image.new("RGB", (1080, 1080), "#0b0d14")
-draw = ImageDraw.Draw(img)
-draw.rectangle((0, 0, 1080, 150), fill="#7ef29a")
-draw.text((64, 42), "MEGA ERA · CHASE WATCH", font=font(48, True), fill="#0b0d14")
 
-draw.rounded_rectangle((64, 190, 1016, 940), 28, fill="#171a25", outline="#343849", width=3)
-draw.text((105, 235), card["set"].upper(), font=font(28, True), fill="#7ef29a")
-name = card["name"]
-draw.text((105, 295), name, font=font(54, True), fill="#f7f7f2")
-draw.text((105, 410), "ILLUSTRATIVE PRICE", font=font(24), fill="#aeb3c4")
-draw.text((105, 455), f"${cad:,.0f} CAD  ·  ${card['usd']:,.0f} USD", font=font(58, True), fill="#ffffff")
+def fit_text(draw, text, max_width, start_size, bold=True):
+    size = start_size
+    while size > 20:
+        selected = font(size, bold)
+        box = draw.textbbox((0, 0), text, font=selected)
+        if box[2] - box[0] <= max_width:
+            return selected
+        size -= 2
+    return font(20, bold)
+
+
+card = DATA["cards"][0]
+cad = card["usd"] * DATA["usdToCad"]
+
+# 1080 x 1350 Instagram feed post.
+post = Image.new("RGB", (1080, 1350), "#0b0d14")
+draw = ImageDraw.Draw(post)
+draw.rectangle((0, 0, 1080, 150), fill="#7ef29a")
+draw.text((64, 43), "MEGA ERA · CHASE WATCH", font=font(46, True), fill="#0b0d14")
+draw.rounded_rectangle((64, 205, 1016, 1190), 28, fill="#171a25", outline="#343849", width=3)
+draw.text((105, 255), card["set"].upper(), font=font(30, True), fill="#7ef29a")
+name_font = fit_text(draw, card["name"], 850, 64)
+draw.text((105, 320), card["name"], font=name_font, fill="#f7f7f2")
+draw.text((105, 445), "ILLUSTRATIVE MARKET VALUE", font=font(26), fill="#aeb3c4")
+draw.text((105, 495), f"${cad:,.0f} CAD", font=font(70, True), fill="#ffffff")
+draw.text((105, 580), f"${card['usd']:,.0f} USD", font=font(42, True), fill="#7ef29a")
 
 history = card["history"]
-plot = (105, 690, 975, 840)
+plot = (105, 830, 975, 1040)
 min_v, max_v = min(history), max(history)
 pts = []
-for i, v in enumerate(history):
-    x = plot[0] + i * (plot[2]-plot[0])/(len(history)-1)
-    y = plot[3] - (v-min_v)/(max_v-min_v or 1)*(plot[3]-plot[1])
-    pts.append((x,y))
+for i, value in enumerate(history):
+    x = plot[0] + i * (plot[2] - plot[0]) / (len(history) - 1)
+    y = plot[3] - (value - min_v) / (max_v - min_v or 1) * (plot[3] - plot[1])
+    pts.append((x, y))
 draw.line(pts, fill="#7ef29a", width=8, joint="curve")
-for x,y in pts:
-    draw.ellipse((x-8,y-8,x+8,y+8), fill="#7ef29a")
+for x, y in pts:
+    draw.ellipse((x - 8, y - 8, x + 8, y + 8), fill="#7ef29a")
+draw.text((64, 1260), "Illustrative data · verify identities and prices", font=font(22), fill="#aeb3c4")
+post_path = OUT / "tcg-chase-post.png"
+post.save(post_path)
 
-draw.text((64, 990), "Prototype · verify identities and prices before publishing", font=font(22), fill="#aeb3c4")
-out = ROOT / "out"
-out.mkdir(exist_ok=True)
-img.save(out / "tcg-chase-post.png")
-print(out / "tcg-chase-post.png")
+caption = (
+    f"{card['name']} is on the Mega-era chase watch.\n\n"
+    f"Illustrative value: ${card['usd']:,.0f} USD / ${cad:,.0f} CAD\n"
+    f"Set: {card['set']}\n\n"
+    "Prototype pricing only—card identity and live value should be verified before publishing.\n\n"
+    "#PokemonTCG #TCG #MegaEvolution #ChaseCards #TradingCards"
+)
+(OUT / "tcg-chase-caption.txt").write_text(caption)
+
+
+# 1080 x 1920 Reel, rendered as a short animated vertical video.
+def reel_frame(progress):
+    frame = Image.new("RGB", (1080, 1920), "#0b0d14")
+    d = ImageDraw.Draw(frame)
+    d.rectangle((0, 0, 1080, 175), fill="#7ef29a")
+    d.text((64, 53), "MEGA ERA · CHASE WATCH", font=font(43, True), fill="#0b0d14")
+    d.rounded_rectangle((64, 245, 1016, 1615), 32, fill="#171a25", outline="#343849", width=4)
+    d.text((105, 315), card["set"].upper(), font=font(32, True), fill="#7ef29a")
+    name_font = fit_text(d, card["name"], 850, 72)
+    d.text((105, 405), card["name"], font=name_font, fill="#f7f7f2")
+    d.text((105, 575), "ILLUSTRATIVE VALUE", font=font(30), fill="#aeb3c4")
+
+    if progress > 0.18:
+        d.text((105, 650), f"${cad:,.0f} CAD", font=font(76, True), fill="#ffffff")
+    if progress > 0.34:
+        d.text((105, 770), f"${card['usd']:,.0f} USD", font=font(48, True), fill="#7ef29a")
+
+    if progress > 0.48:
+        chart_progress = min(1, (progress - 0.48) / 0.32)
+        plot = (105, 1080, 975, 1395)
+        count = max(2, int(len(history) * chart_progress))
+        visible = history[:count]
+        min_v, max_v = min(history), max(history)
+        pts = []
+        for i, value in enumerate(visible):
+            x = plot[0] + i * (plot[2] - plot[0]) / (len(history) - 1)
+            y = plot[3] - (value - min_v) / (max_v - min_v or 1) * (plot[3] - plot[1])
+            pts.append((x, y))
+        d.line(pts, fill="#7ef29a", width=9, joint="curve")
+        for x, y in pts:
+            d.ellipse((x - 9, y - 9, x + 9, y + 9), fill="#7ef29a")
+        d.text((105, 1450), "Illustrative trend", font=font(28), fill="#aeb3c4")
+
+    if progress > 0.82:
+        d.rounded_rectangle((105, 1510, 975, 1580), 20, fill="#7ef29a")
+        d.text((300, 1530), "VERIFY BEFORE POSTING", font=font(30, True), fill="#0b0d14")
+    d.text((64, 1795), "Prototype · not live market data", font=font(25), fill="#aeb3c4")
+    return frame
+
+
+reel_path = OUT / "tcg-chase-reel.mp4"
+command = [
+    "ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+    "-s", "1080x1920", "-r", "12", "-i", "-", "-an",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(reel_path),
+]
+process = subprocess.Popen(command, stdin=subprocess.PIPE)
+try:
+    for i in range(72):
+        process.stdin.write(reel_frame(i / 71).tobytes())
+finally:
+    process.stdin.close()
+    process.wait()
+if process.returncode != 0:
+    raise RuntimeError("ffmpeg failed to render Reel")
+
+print(post_path)
+print(reel_path)
+print(OUT / "tcg-chase-caption.txt")
