@@ -3,46 +3,27 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TCG Chase Tracker — Mega Era</title>
+    <title>TCG Chase Tracker: Mega era</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <header>
       <div>
-        <p class="eyebrow">Pokémon TCG · Mega era</p>
-        <h1>Chase tracker</h1>
+        <h1>Mega era chase cards</h1>
+        <p id="status">Loading prices…</p>
       </div>
-      <div class="controls">
-        <label>Set
-          <select id="set-filter"><option value="all">All sets</option></select>
-        </label>
-        <div class="currency" aria-label="Currency">
-          <button class="active" data-currency="CAD">CAD</button>
-          <button data-currency="USD">USD</button>
-        </div>
+      <div class="currency" role="group" aria-label="Currency">
+        <button data-currency="CAD" aria-pressed="true">CAD</button>
+        <button data-currency="USD" aria-pressed="false">USD</button>
       </div>
     </header>
+    <nav id="set-nav" aria-label="Sets"></nav>
+    <main id="sets"></main>
 
-    <main>
-      <section class="notice">
-        <strong>Prototype data.</strong> Prices and card identities require verification from a live pricing source before publishing.
-      </section>
-      <section id="cards" class="card-grid" aria-live="polite"></section>
-    </main>
-
-    <dialog id="card-dialog">
+    <dialog id="card-dialog" aria-labelledby="dialog-title">
       <button class="close" aria-label="Close">×</button>
-      <div class="dialog-layout">
-        <div class="card-art" id="dialog-art"></div>
-        <div class="chart-panel">
-          <p class="eyebrow" id="dialog-set"></p>
-          <h2 id="dialog-title"></h2>
-          <p id="dialog-price" class="dialog-price"></p>
-          <canvas id="price-chart" width="720" height="320"></canvas>
-        </div>
-      </div>
+      <div id="dialog-body"></div>
     </dialog>
-
     <script src="app.js"></script>
   </body>
 </html>

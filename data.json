@@ -1,13 +1,2522 @@
 {
-  "usdToCad": 1.36,
-  "currencyNote": "Prototype illustrative conversion rate; replace with a timestamped CAD/USD rate.",
-  "historyLabels": ["5 weeks ago", "4 weeks ago", "3 weeks ago", "2 weeks ago", "1 week ago", "This week"],
-  "cards": [
-    {"id":"mega-lucario-ex","name":"Mega Lucario ex","set":"Mega Evolution","number":"179 · Special Illustration Rare","usd":180,"history":[120,138,151,165,172,180],"image":"assets/mega-lucario-ex-me1-179.png","imageStatus":"verified via Pokémon TCG API","apiId":"me1-179"},
-    {"id":"mega-gardevoir-ex","name":"Mega Gardevoir ex","set":"Mega Evolution","number":"Illustrative chase","usd":140,"history":[95,108,121,115,132,140],"imageStatus":"placeholder"},
-    {"id":"mega-charizard-x-ex","name":"Mega Charizard X ex","set":"Phantasmal Flames","number":"Illustrative chase","usd":320,"history":[220,245,280,267,301,320],"imageStatus":"placeholder"},
-    {"id":"mega-gengar-ex","name":"Mega Gengar ex","set":"Phantasmal Flames","number":"Illustrative chase","usd":210,"history":[150,168,177,195,202,210],"imageStatus":"placeholder"},
-    {"id":"mega-venusaur-ex","name":"Mega Venusaur ex","set":"Mega Evolution","number":"Illustrative chase","usd":160,"history":[105,119,125,143,151,160],"imageStatus":"placeholder"},
-    {"id":"ascended-heroes-chase","name":"Ascended Heroes chase","set":"Ascended Heroes","number":"Identity to verify","usd":250,"history":[180,195,215,205,235,250],"imageStatus":"placeholder"}
-  ]
+ "pricesUpdated": "2026-12-26T20:05:26+0000",
+ "priceSource": "TCGplayer market price via TCGCSV",
+ "fx": {
+  "usdToCad": 1.4339,
+  "date": "2026-12-24",
+  "source": "Bank of Canada"
+ },
+ "sets": [
+  {
+   "slug": "mega-evolution",
+   "name": "Mega Evolution",
+   "release": "2025-09-26",
+   "released": true,
+   "cards": [
+    {
+     "id": 654527,
+     "name": "Mega Lucario ex",
+     "number": "188/132",
+     "rarity": "Mega Hyper Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/654527_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/654527/pokemon-me01-mega-evolution-mega-lucario-ex-188-132",
+     "usd": 163.69,
+     "week": {
+      "usd": -0.52,
+      "percent": -0.3
+     },
+     "history": [
+      [
+       "2026-10-10",
+       227.45
+      ],
+      [
+       "2026-10-17",
+       223.39
+      ],
+      [
+       "2026-10-24",
+       214.19
+      ],
+      [
+       "2026-10-31",
+       204.83
+      ],
+      [
+       "2026-11-07",
+       203.81
+      ],
+      [
+       "2026-11-14",
+       191.86
+      ],
+      [
+       "2026-11-21",
+       183.03
+      ],
+      [
+       "2026-11-28",
+       170.37
+      ],
+      [
+       "2026-12-05",
+       166.78
+      ],
+      [
+       "2026-12-12",
+       164.15
+      ],
+      [
+       "2026-12-19",
+       164.21
+      ],
+      [
+       "2026-12-26",
+       163.69
+      ]
+     ]
+    },
+    {
+     "id": 654518,
+     "name": "Mega Lucario ex",
+     "number": "179/132",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/654518_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/654518/pokemon-me01-mega-evolution-mega-lucario-ex-179-132",
+     "usd": 148.96,
+     "week": {
+      "usd": -1.61,
+      "percent": -1.1
+     },
+     "history": [
+      [
+       "2026-10-10",
+       169.58
+      ],
+      [
+       "2026-10-17",
+       167.69
+      ],
+      [
+       "2026-10-24",
+       162.88
+      ],
+      [
+       "2026-10-31",
+       162.06
+      ],
+      [
+       "2026-11-07",
+       160.68
+      ],
+      [
+       "2026-11-14",
+       158.39
+      ],
+      [
+       "2026-11-21",
+       157.59
+      ],
+      [
+       "2026-11-28",
+       152.08
+      ],
+      [
+       "2026-12-05",
+       147.31
+      ],
+      [
+       "2026-12-12",
+       146.83
+      ],
+      [
+       "2026-12-19",
+       150.57
+      ],
+      [
+       "2026-12-26",
+       148.96
+      ]
+     ]
+    },
+    {
+     "id": 654517,
+     "name": "Mega Gardevoir ex",
+     "number": "178/132",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/654517_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/654517/pokemon-me01-mega-evolution-mega-gardevoir-ex-178-132",
+     "usd": 139.62,
+     "week": {
+      "usd": 0.66,
+      "percent": 0.5
+     },
+     "history": [
+      [
+       "2026-10-10",
+       170.56
+      ],
+      [
+       "2026-10-17",
+       168.6
+      ],
+      [
+       "2026-10-24",
+       168.18
+      ],
+      [
+       "2026-10-31",
+       162.65
+      ],
+      [
+       "2026-11-07",
+       158.5
+      ],
+      [
+       "2026-11-14",
+       151.24
+      ],
+      [
+       "2026-11-21",
+       146.48
+      ],
+      [
+       "2026-11-28",
+       137.48
+      ],
+      [
+       "2026-12-05",
+       140.03
+      ],
+      [
+       "2026-12-12",
+       140.38
+      ],
+      [
+       "2026-12-19",
+       138.96
+      ],
+      [
+       "2026-12-26",
+       139.62
+      ]
+     ]
+    },
+    {
+     "id": 654526,
+     "name": "Mega Gardevoir ex",
+     "number": "187/132",
+     "rarity": "Mega Hyper Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/654526_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/654526/pokemon-me01-mega-evolution-mega-gardevoir-ex-187-132",
+     "usd": 134.43,
+     "week": {
+      "usd": 0.69,
+      "percent": 0.5
+     },
+     "history": [
+      [
+       "2026-10-10",
+       176.31
+      ],
+      [
+       "2026-10-17",
+       164.07
+      ],
+      [
+       "2026-10-24",
+       157.78
+      ],
+      [
+       "2026-10-31",
+       153.4
+      ],
+      [
+       "2026-11-07",
+       152.9
+      ],
+      [
+       "2026-11-14",
+       149.75
+      ],
+      [
+       "2026-11-21",
+       146.59
+      ],
+      [
+       "2026-11-28",
+       132.12
+      ],
+      [
+       "2026-12-05",
+       131.97
+      ],
+      [
+       "2026-12-12",
+       132.21
+      ],
+      [
+       "2026-12-19",
+       133.74
+      ],
+      [
+       "2026-12-26",
+       134.43
+      ]
+     ]
+    },
+    {
+     "id": 654516,
+     "name": "Mega Venusaur ex",
+     "number": "177/132",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/654516_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/654516/pokemon-me01-mega-evolution-mega-venusaur-ex-177-132",
+     "usd": 104.51,
+     "week": {
+      "usd": -1.0,
+      "percent": -0.9
+     },
+     "history": [
+      [
+       "2026-10-10",
+       139.43
+      ],
+      [
+       "2026-10-17",
+       133.39
+      ],
+      [
+       "2026-10-24",
+       121.21
+      ],
+      [
+       "2026-10-31",
+       109.99
+      ],
+      [
+       "2026-11-07",
+       104.12
+      ],
+      [
+       "2026-11-14",
+       102.26
+      ],
+      [
+       "2026-11-21",
+       98.0
+      ],
+      [
+       "2026-11-28",
+       95.7
+      ],
+      [
+       "2026-12-05",
+       97.14
+      ],
+      [
+       "2026-12-12",
+       100.2
+      ],
+      [
+       "2026-12-19",
+       105.51
+      ],
+      [
+       "2026-12-26",
+       104.51
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "phantasmal-flames",
+   "name": "Phantasmal Flames",
+   "release": "2025-11-14",
+   "released": true,
+   "cards": [
+    {
+     "id": 662184,
+     "name": "Mega Charizard X ex",
+     "number": "125/094",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/662184_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/662184/pokemon-me02-phantasmal-flames-mega-charizard-x-ex-125-094",
+     "usd": 505.37,
+     "week": {
+      "usd": -29.07,
+      "percent": -5.4
+     },
+     "history": [
+      [
+       "2026-10-10",
+       659.96
+      ],
+      [
+       "2026-10-17",
+       599.32
+      ],
+      [
+       "2026-10-24",
+       602.14
+      ],
+      [
+       "2026-10-31",
+       584.89
+      ],
+      [
+       "2026-11-07",
+       570.61
+      ],
+      [
+       "2026-11-14",
+       535.8
+      ],
+      [
+       "2026-11-21",
+       525.24
+      ],
+      [
+       "2026-11-28",
+       517.66
+      ],
+      [
+       "2026-12-05",
+       528.19
+      ],
+      [
+       "2026-12-12",
+       523.86
+      ],
+      [
+       "2026-12-19",
+       534.44
+      ],
+      [
+       "2026-12-26",
+       505.37
+      ]
+     ]
+    },
+    {
+     "id": 662185,
+     "name": "Mega Charizard X ex",
+     "number": "130/094",
+     "rarity": "Mega Hyper Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/662185_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/662185/pokemon-me02-phantasmal-flames-mega-charizard-x-ex-130-094",
+     "usd": 177.71,
+     "week": {
+      "usd": -3.1,
+      "percent": -1.7
+     },
+     "history": [
+      [
+       "2026-10-10",
+       215.12
+      ],
+      [
+       "2026-10-17",
+       203.28
+      ],
+      [
+       "2026-10-24",
+       196.77
+      ],
+      [
+       "2026-10-31",
+       184.65
+      ],
+      [
+       "2026-11-07",
+       185.41
+      ],
+      [
+       "2026-11-14",
+       181.63
+      ],
+      [
+       "2026-11-21",
+       180.84
+      ],
+      [
+       "2026-11-28",
+       166.12
+      ],
+      [
+       "2026-12-05",
+       177.41
+      ],
+      [
+       "2026-12-12",
+       183.19
+      ],
+      [
+       "2026-12-19",
+       180.81
+      ],
+      [
+       "2026-12-26",
+       177.71
+      ]
+     ]
+    },
+    {
+     "id": 662183,
+     "name": "Mega Charizard X ex",
+     "number": "109/094",
+     "rarity": "Ultra Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/662183_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/662183/pokemon-me02-phantasmal-flames-mega-charizard-x-ex-109-094",
+     "usd": 19.28,
+     "week": {
+      "usd": -0.28,
+      "percent": -1.4
+     },
+     "history": [
+      [
+       "2026-10-10",
+       20.05
+      ],
+      [
+       "2026-10-17",
+       20.18
+      ],
+      [
+       "2026-10-24",
+       20.57
+      ],
+      [
+       "2026-10-31",
+       20.81
+      ],
+      [
+       "2026-11-07",
+       19.04
+      ],
+      [
+       "2026-11-14",
+       19.4
+      ],
+      [
+       "2026-11-21",
+       17.9
+      ],
+      [
+       "2026-11-28",
+       19.13
+      ],
+      [
+       "2026-12-05",
+       20.95
+      ],
+      [
+       "2026-12-12",
+       20.71
+      ],
+      [
+       "2026-12-19",
+       19.56
+      ],
+      [
+       "2026-12-26",
+       19.28
+      ]
+     ]
+    },
+    {
+     "id": 662193,
+     "name": "Mega Sharpedo ex",
+     "number": "127/094",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/662193_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/662193/pokemon-me02-phantasmal-flames-mega-sharpedo-ex-127-094",
+     "usd": 15.73,
+     "week": {
+      "usd": -0.03,
+      "percent": -0.2
+     },
+     "history": [
+      [
+       "2026-10-10",
+       16.07
+      ],
+      [
+       "2026-10-17",
+       17.03
+      ],
+      [
+       "2026-10-24",
+       17.56
+      ],
+      [
+       "2026-10-31",
+       17.11
+      ],
+      [
+       "2026-11-07",
+       16.68
+      ],
+      [
+       "2026-11-14",
+       16.51
+      ],
+      [
+       "2026-11-21",
+       15.5
+      ],
+      [
+       "2026-11-28",
+       16.58
+      ],
+      [
+       "2026-12-05",
+       16.76
+      ],
+      [
+       "2026-12-12",
+       16.35
+      ],
+      [
+       "2026-12-19",
+       15.76
+      ],
+      [
+       "2026-12-26",
+       15.73
+      ]
+     ]
+    },
+    {
+     "id": 662150,
+     "name": "Dawn",
+     "number": "129/094",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/662150_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/662150/pokemon-me02-phantasmal-flames-dawn-129-094",
+     "usd": 15.11,
+     "week": {
+      "usd": -2.19,
+      "percent": -12.7
+     },
+     "history": [
+      [
+       "2026-10-10",
+       18.53
+      ],
+      [
+       "2026-10-17",
+       17.88
+      ],
+      [
+       "2026-10-24",
+       17.72
+      ],
+      [
+       "2026-10-31",
+       17.68
+      ],
+      [
+       "2026-11-07",
+       17.18
+      ],
+      [
+       "2026-11-14",
+       15.59
+      ],
+      [
+       "2026-11-21",
+       15.16
+      ],
+      [
+       "2026-11-28",
+       14.68
+      ],
+      [
+       "2026-12-05",
+       15.65
+      ],
+      [
+       "2026-12-12",
+       15.9
+      ],
+      [
+       "2026-12-19",
+       17.3
+      ],
+      [
+       "2026-12-26",
+       15.11
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ascended-heroes",
+   "name": "Ascended Heroes",
+   "release": "2026-01-30",
+   "released": true,
+   "cards": [
+    {
+     "id": 676096,
+     "name": "Mega Gengar ex",
+     "number": "284/217",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/676096_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/676096/pokemon-me-ascended-heroes-mega-gengar-ex-284-217",
+     "usd": 625.51,
+     "week": {
+      "usd": 1.56,
+      "percent": 0.3
+     },
+     "history": [
+      [
+       "2026-10-10",
+       836.26
+      ],
+      [
+       "2026-10-17",
+       753.91
+      ],
+      [
+       "2026-10-24",
+       739.05
+      ],
+      [
+       "2026-10-31",
+       710.52
+      ],
+      [
+       "2026-11-07",
+       614.27
+      ],
+      [
+       "2026-11-14",
+       572.27
+      ],
+      [
+       "2026-11-21",
+       527.89
+      ],
+      [
+       "2026-11-28",
+       514.99
+      ],
+      [
+       "2026-12-05",
+       548.93
+      ],
+      [
+       "2026-12-12",
+       589.37
+      ],
+      [
+       "2026-12-19",
+       623.95
+      ],
+      [
+       "2026-12-26",
+       625.51
+      ]
+     ]
+    },
+    {
+     "id": 676088,
+     "name": "Pikachu ex",
+     "number": "276/217",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/676088_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/676088/pokemon-me-ascended-heroes-pikachu-ex-276-217",
+     "usd": 544.94,
+     "week": {
+      "usd": -0.81,
+      "percent": -0.1
+     },
+     "history": [
+      [
+       "2026-10-10",
+       810.72
+      ],
+      [
+       "2026-10-17",
+       689.42
+      ],
+      [
+       "2026-10-24",
+       639.71
+      ],
+      [
+       "2026-10-31",
+       596.17
+      ],
+      [
+       "2026-11-07",
+       571.17
+      ],
+      [
+       "2026-11-14",
+       529.91
+      ],
+      [
+       "2026-11-21",
+       522.15
+      ],
+      [
+       "2026-11-28",
+       494.13
+      ],
+      [
+       "2026-12-05",
+       535.81
+      ],
+      [
+       "2026-12-12",
+       543.81
+      ],
+      [
+       "2026-12-19",
+       545.75
+      ],
+      [
+       "2026-12-26",
+       544.94
+      ]
+     ]
+    },
+    {
+     "id": 676102,
+     "name": "Mega Dragonite ex",
+     "number": "290/217",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/676102_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/676102/pokemon-me-ascended-heroes-mega-dragonite-ex-290-217",
+     "usd": 353.97,
+     "week": {
+      "usd": -2.16,
+      "percent": -0.6
+     },
+     "history": [
+      [
+       "2026-10-10",
+       482.58
+      ],
+      [
+       "2026-10-17",
+       456.3
+      ],
+      [
+       "2026-10-24",
+       445.32
+      ],
+      [
+       "2026-10-31",
+       432.35
+      ],
+      [
+       "2026-11-07",
+       402.35
+      ],
+      [
+       "2026-11-14",
+       392.06
+      ],
+      [
+       "2026-11-21",
+       373.26
+      ],
+      [
+       "2026-11-28",
+       361.05
+      ],
+      [
+       "2026-12-05",
+       360.65
+      ],
+      [
+       "2026-12-12",
+       354.05
+      ],
+      [
+       "2026-12-19",
+       356.13
+      ],
+      [
+       "2026-12-26",
+       353.97
+      ]
+     ]
+    },
+    {
+     "id": 676106,
+     "name": "Mega Charizard Y ex",
+     "number": "294/217",
+     "rarity": "Mega Hyper Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/676106_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/676106/pokemon-me-ascended-heroes-mega-charizard-y-ex-294-217",
+     "usd": 192.93,
+     "week": {
+      "usd": -2.53,
+      "percent": -1.3
+     },
+     "history": [
+      [
+       "2026-10-10",
+       300.78
+      ],
+      [
+       "2026-10-17",
+       271.53
+      ],
+      [
+       "2026-10-24",
+       252.7
+      ],
+      [
+       "2026-10-31",
+       231.9
+      ],
+      [
+       "2026-11-07",
+       223.84
+      ],
+      [
+       "2026-11-14",
+       209.72
+      ],
+      [
+       "2026-11-21",
+       206.32
+      ],
+      [
+       "2026-11-28",
+       200.69
+      ],
+      [
+       "2026-12-05",
+       203.87
+      ],
+      [
+       "2026-12-12",
+       197.69
+      ],
+      [
+       "2026-12-19",
+       195.46
+      ],
+      [
+       "2026-12-26",
+       192.93
+      ]
+     ]
+    },
+    {
+     "id": 676089,
+     "name": "Pikachu ex",
+     "number": "277/217",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/676089_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/676089/pokemon-me-ascended-heroes-pikachu-ex-277-217",
+     "usd": 190.8,
+     "week": {
+      "usd": -0.34,
+      "percent": -0.2
+     },
+     "history": [
+      [
+       "2026-10-10",
+       301.51
+      ],
+      [
+       "2026-10-17",
+       299.83
+      ],
+      [
+       "2026-10-24",
+       288.14
+      ],
+      [
+       "2026-10-31",
+       272.43
+      ],
+      [
+       "2026-11-07",
+       243.04
+      ],
+      [
+       "2026-11-14",
+       215.55
+      ],
+      [
+       "2026-11-21",
+       192.56
+      ],
+      [
+       "2026-11-28",
+       187.2
+      ],
+      [
+       "2026-12-05",
+       193.92
+      ],
+      [
+       "2026-12-12",
+       192.2
+      ],
+      [
+       "2026-12-19",
+       191.14
+      ],
+      [
+       "2026-12-26",
+       190.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "perfect-order",
+   "name": "Perfect Order",
+   "release": "2026-03-27",
+   "released": true,
+   "cards": [
+    {
+     "id": 684339,
+     "name": "Mega Zygarde ex",
+     "number": "124/088",
+     "rarity": "Mega Hyper Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/684339_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/684339/pokemon-me03-perfect-order-mega-zygarde-ex-124-088",
+     "usd": 82.15,
+     "week": {
+      "usd": -0.16,
+      "percent": -0.2
+     },
+     "history": [
+      [
+       "2026-10-10",
+       100.99
+      ],
+      [
+       "2026-10-17",
+       93.7
+      ],
+      [
+       "2026-10-24",
+       89.2
+      ],
+      [
+       "2026-10-31",
+       84.76
+      ],
+      [
+       "2026-11-07",
+       83.62
+      ],
+      [
+       "2026-11-14",
+       81.91
+      ],
+      [
+       "2026-11-21",
+       81.07
+      ],
+      [
+       "2026-11-28",
+       81.38
+      ],
+      [
+       "2026-12-05",
+       83.01
+      ],
+      [
+       "2026-12-12",
+       85.3
+      ],
+      [
+       "2026-12-19",
+       82.31
+      ],
+      [
+       "2026-12-26",
+       82.15
+      ]
+     ]
+    },
+    {
+     "id": 684342,
+     "name": "Meowth ex",
+     "number": "121/088",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/684342_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/684342/pokemon-me03-perfect-order-meowth-ex-121-088",
+     "usd": 77.02,
+     "week": {
+      "usd": -1.5,
+      "percent": -1.9
+     },
+     "history": [
+      [
+       "2026-10-10",
+       88.46
+      ],
+      [
+       "2026-10-17",
+       87.24
+      ],
+      [
+       "2026-10-24",
+       84.63
+      ],
+      [
+       "2026-10-31",
+       85.73
+      ],
+      [
+       "2026-11-07",
+       81.07
+      ],
+      [
+       "2026-11-14",
+       73.72
+      ],
+      [
+       "2026-11-21",
+       75.47
+      ],
+      [
+       "2026-11-28",
+       76.16
+      ],
+      [
+       "2026-12-05",
+       77.74
+      ],
+      [
+       "2026-12-12",
+       81.32
+      ],
+      [
+       "2026-12-19",
+       78.52
+      ],
+      [
+       "2026-12-26",
+       77.02
+      ]
+     ]
+    },
+    {
+     "id": 684338,
+     "name": "Mega Zygarde ex",
+     "number": "120/088",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/684338_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/684338/pokemon-me03-perfect-order-mega-zygarde-ex-120-088",
+     "usd": 37.29,
+     "week": {
+      "usd": -1.48,
+      "percent": -3.8
+     },
+     "history": [
+      [
+       "2026-10-10",
+       42.26
+      ],
+      [
+       "2026-10-17",
+       39.11
+      ],
+      [
+       "2026-10-24",
+       39.33
+      ],
+      [
+       "2026-10-31",
+       41.42
+      ],
+      [
+       "2026-11-07",
+       39.74
+      ],
+      [
+       "2026-11-14",
+       38.87
+      ],
+      [
+       "2026-11-21",
+       37.44
+      ],
+      [
+       "2026-11-28",
+       37.75
+      ],
+      [
+       "2026-12-05",
+       39.84
+      ],
+      [
+       "2026-12-12",
+       40.45
+      ],
+      [
+       "2026-12-19",
+       38.77
+      ],
+      [
+       "2026-12-26",
+       37.29
+      ]
+     ]
+    },
+    {
+     "id": 684385,
+     "name": "Mega Clefable ex",
+     "number": "119/088",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/684385_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/684385/pokemon-me03-perfect-order-mega-clefable-ex-119-088",
+     "usd": 34.04,
+     "week": {
+      "usd": -1.01,
+      "percent": -2.9
+     },
+     "history": [
+      [
+       "2026-10-10",
+       38.61
+      ],
+      [
+       "2026-10-17",
+       35.98
+      ],
+      [
+       "2026-10-24",
+       36.05
+      ],
+      [
+       "2026-10-31",
+       37.86
+      ],
+      [
+       "2026-11-07",
+       35.65
+      ],
+      [
+       "2026-11-14",
+       34.42
+      ],
+      [
+       "2026-11-21",
+       34.28
+      ],
+      [
+       "2026-11-28",
+       34.33
+      ],
+      [
+       "2026-12-05",
+       34.54
+      ],
+      [
+       "2026-12-12",
+       35.5
+      ],
+      [
+       "2026-12-19",
+       35.05
+      ],
+      [
+       "2026-12-26",
+       34.04
+      ]
+     ]
+    },
+    {
+     "id": 684362,
+     "name": "Mega Starmie ex",
+     "number": "118/088",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/684362_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/684362/pokemon-me03-perfect-order-mega-starmie-ex-118-088",
+     "usd": 29.51,
+     "week": {
+      "usd": -0.23,
+      "percent": -0.8
+     },
+     "history": [
+      [
+       "2026-10-10",
+       31.5
+      ],
+      [
+       "2026-10-17",
+       30.41
+      ],
+      [
+       "2026-10-24",
+       32.06
+      ],
+      [
+       "2026-10-31",
+       29.05
+      ],
+      [
+       "2026-11-07",
+       29.3
+      ],
+      [
+       "2026-11-14",
+       27.78
+      ],
+      [
+       "2026-11-21",
+       27.05
+      ],
+      [
+       "2026-11-28",
+       28.19
+      ],
+      [
+       "2026-12-05",
+       30.28
+      ],
+      [
+       "2026-12-12",
+       31.1
+      ],
+      [
+       "2026-12-19",
+       29.74
+      ],
+      [
+       "2026-12-26",
+       29.51
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "chaos-rising",
+   "name": "Chaos Rising",
+   "release": "2026-05-22",
+   "released": true,
+   "cards": [
+    {
+     "id": 693517,
+     "name": "Mega Greninja ex",
+     "number": "116/086",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/693517_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/693517/pokemon-me04-chaos-rising-mega-greninja-ex-116-086",
+     "usd": 116.7,
+     "week": {
+      "usd": -0.96,
+      "percent": -0.8
+     },
+     "history": [
+      [
+       "2026-10-10",
+       129.48
+      ],
+      [
+       "2026-10-17",
+       122.01
+      ],
+      [
+       "2026-10-24",
+       114.22
+      ],
+      [
+       "2026-10-31",
+       113.21
+      ],
+      [
+       "2026-11-07",
+       106.53
+      ],
+      [
+       "2026-11-14",
+       103.86
+      ],
+      [
+       "2026-11-21",
+       103.34
+      ],
+      [
+       "2026-11-28",
+       113.6
+      ],
+      [
+       "2026-12-05",
+       123.58
+      ],
+      [
+       "2026-12-12",
+       121.72
+      ],
+      [
+       "2026-12-19",
+       117.66
+      ],
+      [
+       "2026-12-26",
+       116.7
+      ]
+     ]
+    },
+    {
+     "id": 693518,
+     "name": "Mega Greninja ex",
+     "number": "122/086",
+     "rarity": "Mega Hyper Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/693518_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/693518/pokemon-me04-chaos-rising-mega-greninja-ex-122-086",
+     "usd": 104.0,
+     "week": {
+      "usd": -1.36,
+      "percent": -1.3
+     },
+     "history": [
+      [
+       "2026-10-10",
+       127.4
+      ],
+      [
+       "2026-10-17",
+       120.66
+      ],
+      [
+       "2026-10-24",
+       115.05
+      ],
+      [
+       "2026-10-31",
+       113.99
+      ],
+      [
+       "2026-11-07",
+       110.42
+      ],
+      [
+       "2026-11-14",
+       109.33
+      ],
+      [
+       "2026-11-21",
+       111.08
+      ],
+      [
+       "2026-11-28",
+       105.24
+      ],
+      [
+       "2026-12-05",
+       101.23
+      ],
+      [
+       "2026-12-12",
+       106.79
+      ],
+      [
+       "2026-12-19",
+       105.36
+      ],
+      [
+       "2026-12-26",
+       104.0
+      ]
+     ]
+    },
+    {
+     "id": 693465,
+     "name": "Cinccino ex",
+     "number": "119/086",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/693465_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/693465/pokemon-me04-chaos-rising-cinccino-ex-119-086",
+     "usd": 32.62,
+     "week": {
+      "usd": -1.55,
+      "percent": -4.5
+     },
+     "history": [
+      [
+       "2026-10-10",
+       42.27
+      ],
+      [
+       "2026-10-17",
+       41.45
+      ],
+      [
+       "2026-10-24",
+       39.49
+      ],
+      [
+       "2026-10-31",
+       36.71
+      ],
+      [
+       "2026-11-07",
+       36.91
+      ],
+      [
+       "2026-11-14",
+       36.87
+      ],
+      [
+       "2026-11-21",
+       35.56
+      ],
+      [
+       "2026-11-28",
+       34.44
+      ],
+      [
+       "2026-12-05",
+       33.79
+      ],
+      [
+       "2026-12-12",
+       35.32
+      ],
+      [
+       "2026-12-19",
+       34.17
+      ],
+      [
+       "2026-12-26",
+       32.62
+      ]
+     ]
+    },
+    {
+     "id": 693510,
+     "name": "Mega Dragalge ex",
+     "number": "118/086",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/693510_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/693510/pokemon-me04-chaos-rising-mega-dragalge-ex-118-086",
+     "usd": 20.66,
+     "week": {
+      "usd": -1.28,
+      "percent": -5.8
+     },
+     "history": [
+      [
+       "2026-10-10",
+       27.07
+      ],
+      [
+       "2026-10-17",
+       24.03
+      ],
+      [
+       "2026-10-24",
+       25.38
+      ],
+      [
+       "2026-10-31",
+       24.93
+      ],
+      [
+       "2026-11-07",
+       22.02
+      ],
+      [
+       "2026-11-14",
+       19.78
+      ],
+      [
+       "2026-11-21",
+       21.04
+      ],
+      [
+       "2026-11-28",
+       19.76
+      ],
+      [
+       "2026-12-05",
+       21.57
+      ],
+      [
+       "2026-12-12",
+       21.44
+      ],
+      [
+       "2026-12-19",
+       21.94
+      ],
+      [
+       "2026-12-26",
+       20.66
+      ]
+     ]
+    },
+    {
+     "id": 693513,
+     "name": "Mega Floette ex",
+     "number": "117/086",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/693513_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/693513/pokemon-me04-chaos-rising-mega-floette-ex-117-086",
+     "usd": 16.86,
+     "week": {
+      "usd": -0.87,
+      "percent": -4.9
+     },
+     "history": [
+      [
+       "2026-10-10",
+       23.03
+      ],
+      [
+       "2026-10-17",
+       23.19
+      ],
+      [
+       "2026-10-24",
+       22.39
+      ],
+      [
+       "2026-10-31",
+       23.46
+      ],
+      [
+       "2026-11-07",
+       19.89
+      ],
+      [
+       "2026-11-14",
+       19.45
+      ],
+      [
+       "2026-11-21",
+       18.69
+      ],
+      [
+       "2026-11-28",
+       17.82
+      ],
+      [
+       "2026-12-05",
+       18.93
+      ],
+      [
+       "2026-12-12",
+       18.61
+      ],
+      [
+       "2026-12-19",
+       17.73
+      ],
+      [
+       "2026-12-26",
+       16.86
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pitch-black",
+   "name": "Pitch Black",
+   "release": "2026-07-17",
+   "released": true,
+   "cards": [
+    {
+     "id": 704873,
+     "name": "Mega Darkrai ex",
+     "number": "116/084",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/704873_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/704873/pokemon-me05-pitch-black-mega-darkrai-ex-116-084",
+     "usd": 135.48,
+     "week": {
+      "usd": -0.45,
+      "percent": -0.3
+     },
+     "history": [
+      [
+       "2026-10-10",
+       145.81
+      ],
+      [
+       "2026-10-17",
+       138.56
+      ],
+      [
+       "2026-10-24",
+       144.41
+      ],
+      [
+       "2026-10-31",
+       136.39
+      ],
+      [
+       "2026-11-07",
+       131.5
+      ],
+      [
+       "2026-11-14",
+       132.61
+      ],
+      [
+       "2026-11-21",
+       126.27
+      ],
+      [
+       "2026-11-28",
+       131.38
+      ],
+      [
+       "2026-12-05",
+       138.79
+      ],
+      [
+       "2026-12-12",
+       140.02
+      ],
+      [
+       "2026-12-19",
+       135.93
+      ],
+      [
+       "2026-12-26",
+       135.48
+      ]
+     ]
+    },
+    {
+     "id": 704877,
+     "name": "Mega Darkrai ex",
+     "number": "120/084",
+     "rarity": "Mega Hyper Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/704877_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/704877/pokemon-me05-pitch-black-mega-darkrai-ex-120-084",
+     "usd": 114.65,
+     "week": {
+      "usd": -6.23,
+      "percent": -5.2
+     },
+     "history": [
+      [
+       "2026-10-10",
+       137.88
+      ],
+      [
+       "2026-10-17",
+       134.99
+      ],
+      [
+       "2026-10-24",
+       127.7
+      ],
+      [
+       "2026-10-31",
+       124.34
+      ],
+      [
+       "2026-11-07",
+       115.51
+      ],
+      [
+       "2026-11-14",
+       116.54
+      ],
+      [
+       "2026-11-21",
+       98.29
+      ],
+      [
+       "2026-11-28",
+       119.4
+      ],
+      [
+       "2026-12-05",
+       125.66
+      ],
+      [
+       "2026-12-12",
+       122.2
+      ],
+      [
+       "2026-12-19",
+       120.88
+      ],
+      [
+       "2026-12-26",
+       114.65
+      ]
+     ]
+    },
+    {
+     "id": 704874,
+     "name": "Morpeko ex",
+     "number": "117/084",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/704874_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/704874/pokemon-me05-pitch-black-morpeko-ex-117-084",
+     "usd": 57.7,
+     "week": {
+      "usd": -2.57,
+      "percent": -4.3
+     },
+     "history": [
+      [
+       "2026-10-10",
+       62.71
+      ],
+      [
+       "2026-10-17",
+       60.02
+      ],
+      [
+       "2026-10-24",
+       56.51
+      ],
+      [
+       "2026-10-31",
+       58.53
+      ],
+      [
+       "2026-11-07",
+       56.75
+      ],
+      [
+       "2026-11-14",
+       56.43
+      ],
+      [
+       "2026-11-21",
+       57.86
+      ],
+      [
+       "2026-11-28",
+       57.39
+      ],
+      [
+       "2026-12-05",
+       62.4
+      ],
+      [
+       "2026-12-12",
+       59.3
+      ],
+      [
+       "2026-12-19",
+       60.27
+      ],
+      [
+       "2026-12-26",
+       57.7
+      ]
+     ]
+    },
+    {
+     "id": 704871,
+     "name": "Mega Zeraora ex",
+     "number": "114/084",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/704871_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/704871/pokemon-me05-pitch-black-mega-zeraora-ex-114-084",
+     "usd": 33.55,
+     "week": {
+      "usd": 0.72,
+      "percent": 2.2
+     },
+     "history": [
+      [
+       "2026-10-10",
+       39.19
+      ],
+      [
+       "2026-10-17",
+       34.92
+      ],
+      [
+       "2026-10-24",
+       32.67
+      ],
+      [
+       "2026-10-31",
+       34.87
+      ],
+      [
+       "2026-11-07",
+       33.9
+      ],
+      [
+       "2026-11-14",
+       31.93
+      ],
+      [
+       "2026-11-21",
+       33.66
+      ],
+      [
+       "2026-11-28",
+       33.81
+      ],
+      [
+       "2026-12-05",
+       32.87
+      ],
+      [
+       "2026-12-12",
+       33.85
+      ],
+      [
+       "2026-12-19",
+       32.83
+      ],
+      [
+       "2026-12-26",
+       33.55
+      ]
+     ]
+    },
+    {
+     "id": 704872,
+     "name": "Mega Chandelure ex",
+     "number": "115/084",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/704872_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/704872/pokemon-me05-pitch-black-mega-chandelure-ex-115-084",
+     "usd": 28.7,
+     "week": {
+      "usd": -1.14,
+      "percent": -3.8
+     },
+     "history": [
+      [
+       "2026-10-10",
+       34.96
+      ],
+      [
+       "2026-10-17",
+       32.17
+      ],
+      [
+       "2026-10-24",
+       32.12
+      ],
+      [
+       "2026-10-31",
+       29.73
+      ],
+      [
+       "2026-11-07",
+       29.04
+      ],
+      [
+       "2026-11-14",
+       27.71
+      ],
+      [
+       "2026-11-21",
+       27.54
+      ],
+      [
+       "2026-11-28",
+       26.48
+      ],
+      [
+       "2026-12-05",
+       28.03
+      ],
+      [
+       "2026-12-12",
+       28.37
+      ],
+      [
+       "2026-12-19",
+       29.84
+      ],
+      [
+       "2026-12-26",
+       28.7
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "30th-celebration",
+   "name": "30th Celebration",
+   "release": "2026-09-16",
+   "released": true,
+   "cards": [
+    {
+     "id": 717609,
+     "name": "Mew",
+     "number": "B/RGB",
+     "rarity": "RGB Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/717609_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/717609/pokemon-me-30th-celebration-mew-b-rgb",
+     "usd": 3913.44,
+     "week": {
+      "usd": -27.7,
+      "percent": -0.7
+     },
+     "history": [
+      [
+       "2026-10-10",
+       1702.5
+      ],
+      [
+       "2026-10-17",
+       3746.75
+      ],
+      [
+       "2026-10-24",
+       4041.75
+      ],
+      [
+       "2026-10-31",
+       4152.8
+      ],
+      [
+       "2026-11-07",
+       4263.6
+      ],
+      [
+       "2026-11-14",
+       4263.6
+      ],
+      [
+       "2026-11-21",
+       4276.56
+      ],
+      [
+       "2026-11-28",
+       4218.12
+      ],
+      [
+       "2026-12-05",
+       4121.87
+      ],
+      [
+       "2026-12-12",
+       3828.14
+      ],
+      [
+       "2026-12-19",
+       3941.14
+      ],
+      [
+       "2026-12-26",
+       3913.44
+      ]
+     ]
+    },
+    {
+     "id": 717607,
+     "name": "Mew",
+     "number": "R/RGB",
+     "rarity": "RGB Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/717607_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/717607/pokemon-me-30th-celebration-mew-r-rgb",
+     "usd": 3799.84,
+     "week": {
+      "usd": -163.33,
+      "percent": -4.1
+     },
+     "history": [
+      [
+       "2026-10-10",
+       6000.27
+      ],
+      [
+       "2026-10-17",
+       6000.27
+      ],
+      [
+       "2026-10-24",
+       4824.92
+      ],
+      [
+       "2026-10-31",
+       4678.5
+      ],
+      [
+       "2026-11-07",
+       4492.45
+      ],
+      [
+       "2026-11-14",
+       4129.49
+      ],
+      [
+       "2026-11-21",
+       4316.56
+      ],
+      [
+       "2026-11-28",
+       4316.56
+      ],
+      [
+       "2026-12-05",
+       4188.15
+      ],
+      [
+       "2026-12-12",
+       4106.9
+      ],
+      [
+       "2026-12-19",
+       3963.17
+      ],
+      [
+       "2026-12-26",
+       3799.84
+      ]
+     ]
+    },
+    {
+     "id": 717608,
+     "name": "Mew",
+     "number": "G/RGB",
+     "rarity": "RGB Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/717608_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/717608/pokemon-me-30th-celebration-mew-g-rgb",
+     "usd": 2947.08,
+     "week": {
+      "usd": -171.48,
+      "percent": -5.5
+     },
+     "history": [
+      [
+       "2026-10-10",
+       3738.75
+      ],
+      [
+       "2026-10-17",
+       3738.75
+      ],
+      [
+       "2026-10-24",
+       3581.0
+      ],
+      [
+       "2026-10-31",
+       3550.78
+      ],
+      [
+       "2026-11-07",
+       3164.4
+      ],
+      [
+       "2026-11-14",
+       3456.93
+      ],
+      [
+       "2026-11-21",
+       3391.24
+      ],
+      [
+       "2026-11-28",
+       3342.04
+      ],
+      [
+       "2026-12-05",
+       3252.09
+      ],
+      [
+       "2026-12-12",
+       3241.32
+      ],
+      [
+       "2026-12-19",
+       3118.56
+      ],
+      [
+       "2026-12-26",
+       2947.08
+      ]
+     ]
+    },
+    {
+     "id": 714372,
+     "name": "Charizard",
+     "number": "4/102",
+     "rarity": "Classic Collection",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/714372_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/714372/pokemon-me-30th-celebration-classic-collection-charizard",
+     "usd": 119.9,
+     "week": {
+      "usd": 6.73,
+      "percent": 5.9
+     },
+     "history": [
+      [
+       "2026-10-10",
+       144.4
+      ],
+      [
+       "2026-10-17",
+       138.46
+      ],
+      [
+       "2026-10-24",
+       161.63
+      ],
+      [
+       "2026-10-31",
+       154.17
+      ],
+      [
+       "2026-11-07",
+       116.78
+      ],
+      [
+       "2026-11-14",
+       111.26
+      ],
+      [
+       "2026-11-21",
+       104.42
+      ],
+      [
+       "2026-11-28",
+       125.66
+      ],
+      [
+       "2026-12-05",
+       133.84
+      ],
+      [
+       "2026-12-12",
+       116.25
+      ],
+      [
+       "2026-12-19",
+       113.17
+      ],
+      [
+       "2026-12-26",
+       119.9
+      ]
+     ]
+    },
+    {
+     "id": 714386,
+     "name": "Lugia",
+     "number": "149/147",
+     "rarity": "Classic Collection",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/714386_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/714386/pokemon-me-30th-celebration-classic-collection-lugia",
+     "usd": 116.17,
+     "week": {
+      "usd": 8.06,
+      "percent": 7.5
+     },
+     "history": [
+      [
+       "2026-10-10",
+       190.82
+      ],
+      [
+       "2026-10-17",
+       189.7
+      ],
+      [
+       "2026-10-24",
+       207.49
+      ],
+      [
+       "2026-10-31",
+       165.16
+      ],
+      [
+       "2026-11-07",
+       132.76
+      ],
+      [
+       "2026-11-14",
+       118.93
+      ],
+      [
+       "2026-11-21",
+       112.42
+      ],
+      [
+       "2026-11-28",
+       151.86
+      ],
+      [
+       "2026-12-05",
+       148.98
+      ],
+      [
+       "2026-12-12",
+       123.93
+      ],
+      [
+       "2026-12-19",
+       108.11
+      ],
+      [
+       "2026-12-26",
+       116.17
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "delta-reign",
+   "name": "Delta Reign",
+   "release": "2026-11-06",
+   "released": true,
+   "cards": [
+    {
+     "id": 728061,
+     "name": "Mega Rayquaza ex",
+     "number": "138/103",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/728061_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/728061/pokemon-me06-delta-reign-mega-rayquaza-ex-138-103",
+     "usd": 237.21,
+     "week": {
+      "usd": -11.18,
+      "percent": -4.5
+     },
+     "history": [
+      [
+       "2026-11-07",
+       319.52
+      ],
+      [
+       "2026-11-14",
+       301.97
+      ],
+      [
+       "2026-11-21",
+       295.56
+      ],
+      [
+       "2026-11-28",
+       292.92
+      ],
+      [
+       "2026-12-05",
+       282.0
+      ],
+      [
+       "2026-12-12",
+       269.99
+      ],
+      [
+       "2026-12-19",
+       248.39
+      ],
+      [
+       "2026-12-26",
+       237.21
+      ]
+     ]
+    },
+    {
+     "id": 728062,
+     "name": "Mega Rayquaza ex",
+     "number": "141/103",
+     "rarity": "Mega Hyper Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/728062_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/728062/pokemon-me06-delta-reign-mega-rayquaza-ex-141-103",
+     "usd": 165.97,
+     "week": {
+      "usd": -21.69,
+      "percent": -11.6
+     },
+     "history": [
+      [
+       "2026-11-07",
+       284.88
+      ],
+      [
+       "2026-11-14",
+       222.23
+      ],
+      [
+       "2026-11-21",
+       221.75
+      ],
+      [
+       "2026-11-28",
+       213.17
+      ],
+      [
+       "2026-12-05",
+       209.79
+      ],
+      [
+       "2026-12-12",
+       199.73
+      ],
+      [
+       "2026-12-19",
+       187.66
+      ],
+      [
+       "2026-12-26",
+       165.97
+      ]
+     ]
+    },
+    {
+     "id": 726574,
+     "name": "Raikou ex",
+     "number": "136/103",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/726574_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/726574/pokemon-me06-delta-reign-raikou-ex",
+     "usd": 94.13,
+     "week": {
+      "usd": -0.76,
+      "percent": -0.8
+     },
+     "history": [
+      [
+       "2026-11-07",
+       79.74
+      ],
+      [
+       "2026-11-14",
+       122.52
+      ],
+      [
+       "2026-11-21",
+       99.7
+      ],
+      [
+       "2026-11-28",
+       98.17
+      ],
+      [
+       "2026-12-05",
+       99.1
+      ],
+      [
+       "2026-12-12",
+       96.59
+      ],
+      [
+       "2026-12-19",
+       94.89
+      ],
+      [
+       "2026-12-26",
+       94.13
+      ]
+     ]
+    },
+    {
+     "id": 728060,
+     "name": "Mega Golurk ex",
+     "number": "137/103",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/728060_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/728060/pokemon-me06-delta-reign-mega-golurk-ex-137-103",
+     "usd": 28.49,
+     "week": {
+      "usd": -0.06,
+      "percent": -0.2
+     },
+     "history": [
+      [
+       "2026-11-07",
+       28.79
+      ],
+      [
+       "2026-11-14",
+       24.7
+      ],
+      [
+       "2026-11-21",
+       29.14
+      ],
+      [
+       "2026-11-28",
+       32.17
+      ],
+      [
+       "2026-12-05",
+       27.25
+      ],
+      [
+       "2026-12-12",
+       27.06
+      ],
+      [
+       "2026-12-19",
+       28.55
+      ],
+      [
+       "2026-12-26",
+       28.49
+      ]
+     ]
+    },
+    {
+     "id": 726576,
+     "name": "Zinnia's Trust",
+     "number": "140/103",
+     "rarity": "Special Illustration Rare",
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/726576_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/726576/pokemon-me06-delta-reign-zinnias-trust-140-103",
+     "usd": 26.03,
+     "week": {
+      "usd": 1.27,
+      "percent": 5.1
+     },
+     "history": [
+      [
+       "2026-11-07",
+       32.3
+      ],
+      [
+       "2026-11-14",
+       35.82
+      ],
+      [
+       "2026-11-21",
+       30.06
+      ],
+      [
+       "2026-11-28",
+       31.87
+      ],
+      [
+       "2026-12-05",
+       29.84
+      ],
+      [
+       "2026-12-12",
+       28.13
+      ],
+      [
+       "2026-12-19",
+       24.76
+      ],
+      [
+       "2026-12-26",
+       26.03
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "flowing-fists",
+   "name": "Flowing Fists",
+   "release": "2027-02-06",
+   "released": false,
+   "cards": []
+  }
+ ]
 }

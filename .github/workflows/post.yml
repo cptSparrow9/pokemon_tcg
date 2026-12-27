@@ -1,0 +1,155 @@
+name: Prices and posts
+
+on:
+  schedule:
+    # TCGCSV refreshes around 20:00 UTC. The second run only matters if GitHub drops the first.
+    - cron: "40 21 * * *"
+    - cron: "10 0 * * *"
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "What to post (auto = next in the rotation)"
+        type: choice
+        options: [auto, movers, mega-evolution, phantasmal-flames, ascended-heroes, perfect-order, chaos-rising, pitch-black, 30th-celebration, delta-reign, flowing-fists]
+        default: auto
+      kind:
+        description: "auto = Reel on Fridays, image otherwise"
+        type: choice
+        options: [auto, image, reel]
+        default: auto
+      mode:
+        description: "draft = send it to me for review, publish = post to Instagram now"
+        type: choice
+        options: [draft, publish]
+        default: draft
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Update prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          python update_prices.py
+          git add data.json history.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Update prices"
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+          fi
+
+      - name: Choose today's post
+        id: plan
+        env:
+          NAME: ${{ inputs.name || 'auto' }}
+          KIND: ${{ inputs.kind || 'auto' }}
+          INPUT_MODE: ${{ inputs.mode }}
+          DRAFT_MODE: ${{ vars.DRAFT_MODE }}
+          AUTO_REELS: ${{ vars.AUTO_REELS }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          args=(--name "$NAME")
+          if [ "$MANUAL" = "true" ]; then args+=(--force); fi
+          python autopost.py plan "${args[@]}" | tee plan.txt
+          name=$(sed -n 's/^name=//p' plan.txt)
+          kind=$(sed -n 's/^kind=//p' plan.txt)
+          hold=$(sed -n 's/^hold=//p' plan.txt)
+          if [ "$KIND" != "auto" ]; then kind="$KIND"; fi
+          mode=draft
+          if [ "$MANUAL" = "true" ]; then
+            # Choosing "publish" yourself is the review, so it also overrides a hold.
+            if [ "$INPUT_MODE" = "publish" ]; then mode=publish; fi
+          elif [ "$DRAFT_MODE" = "false" ] && [ -z "$hold" ]; then
+            if [ "$kind" = "image" ] || [ "$AUTO_REELS" = "true" ]; then mode=publish; fi
+          fi
+          { echo "name=$name"; echo "kind=$kind"; echo "hold=$hold"; echo "mode=$mode"; } >> "$GITHUB_OUTPUT"
+          echo "Today: ${name:-nothing} $kind ($mode)"
+
+      - name: Make the post
+        if: steps.plan.outputs.name != ''
+        env:
+          NAME: ${{ steps.plan.outputs.name }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+          python make_posts.py "$NAME"
+
+      - name: Upload the files
+        if: steps.plan.outputs.name != ''
+        id: media
+        env:
+          NAME: ${{ steps.plan.outputs.name }}
+        run: |
+          stamp="$(date -u +%F)-$NAME-$GITHUB_RUN_ID"
+          scripts/upload_media.sh "$stamp" "out/$NAME"
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          {
+            echo "image=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/post-images/posts/$stamp.jpg"
+            echo "video=https://$owner.github.io/${GITHUB_REPOSITORY#*/}/posts/$stamp.mp4"
+            echo "video_file=https://github.com/$GITHUB_REPOSITORY/blob/post-images/posts/$stamp.mp4"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Publish to Instagram
+        if: steps.plan.outputs.name != '' && steps.plan.outputs.mode == 'publish'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          NAME: ${{ steps.plan.outputs.name }}
+          KIND: ${{ steps.plan.outputs.kind }}
+          URL: ${{ steps.plan.outputs.kind == 'reel' && steps.media.outputs.video || steps.media.outputs.image }}
+        run: python autopost.py publish "$NAME" "$KIND" "$URL"
+
+      - name: Record it
+        if: steps.plan.outputs.name != ''
+        env:
+          NAME: ${{ steps.plan.outputs.name }}
+          KIND: ${{ steps.plan.outputs.kind }}
+          MODE: ${{ steps.plan.outputs.mode }}
+        run: |
+          python autopost.py record "$NAME" "$KIND" "$MODE"
+          git add posted.json
+          git commit -q -m "Record $NAME $KIND ($MODE)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+
+      - name: Send the draft for review
+        if: steps.plan.outputs.name != '' && steps.plan.outputs.mode == 'draft'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.plan.outputs.name }}
+          KIND: ${{ steps.plan.outputs.kind }}
+          HOLD: ${{ steps.plan.outputs.hold }}
+          IMAGE: ${{ steps.media.outputs.image }}
+          VIDEO: ${{ steps.media.outputs.video_file }}
+        run: |
+          {
+            echo "Suggested today: the **$KIND**. Nothing has been published."
+            echo
+            if [ -n "$HOLD" ]; then echo "**Check this first:** $HOLD."; echo; fi
+            echo "[Download the Reel]($VIDEO) · [Open the image]($IMAGE)"
+            echo
+            echo "<img src=\"$IMAGE\" width=\"400\">"
+            echo
+            echo '```'
+            cat "out/$NAME/caption.txt"
+            echo '```'
+          } > body.md
+          gh issue create --title "Draft: $NAME $KIND, $(TZ=America/Toronto date +%F)" --body-file body.md

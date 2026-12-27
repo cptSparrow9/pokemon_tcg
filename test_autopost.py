@@ -1,0 +1,86 @@
+"""python3 -m unittest: posting rules and the publish flow, with no network access."""
+import json
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from unittest import mock
+
+import autopost
+
+MONDAY = date(2026, 12, 28)
+
+
+def data(updated="2026-12-28", percent=1.0, empty=()):
+    slugs = ["mega-evolution", "ascended-heroes", "delta-reign", "flowing-fists"]
+    card = {"name": "Mew", "number": "1/1", "week": {"percent": percent}}
+    return {"pricesUpdated": updated + "T20:00:00+0000",
+            "sets": [{"slug": s, "cards": [] if s in empty else [card]} for s in slugs]}
+
+
+class Plan(unittest.TestCase):
+    def test_two_weeks(self):
+        posted, seen = [], []
+        for offset in range(14):
+            day = MONDAY + timedelta(days=offset)
+            name, kind, hold = autopost.plan(data(day.isoformat(), empty=["flowing-fists"]), posted, day)
+            self.assertIsNone(hold)
+            if name:
+                seen.append((day.strftime("%a"), name, kind))
+                posted.append({"date": day.isoformat(), "name": name, "kind": kind})
+        self.assertEqual(seen, [
+            ("Mon", "movers", "image"), ("Wed", "ascended-heroes", "image"), ("Fri", "ascended-heroes", "reel"),
+            ("Mon", "movers", "image"), ("Wed", "mega-evolution", "image"), ("Fri", "mega-evolution", "reel")])
+
+    def test_once_a_day(self):
+        posted = [{"date": MONDAY.isoformat(), "name": "movers", "kind": "image"}]
+        self.assertIsNone(autopost.plan(data(), posted, MONDAY)[0])
+
+    def test_new_set_goes_next(self):
+        posted = [{"date": f"2026-12-0{i}", "name": n, "kind": "image"}
+                  for i, n in enumerate(["ascended-heroes", "mega-evolution", "delta-reign"], 1)]
+        self.assertEqual(autopost.plan(data("2026-12-30"), posted, date(2026, 12, 30))[0], "flowing-fists")
+
+    def test_holds(self):
+        self.assertIn("days old", autopost.plan(data("2026-12-20"), [], MONDAY)[2])
+        self.assertIn("+55.0%", autopost.plan(data(percent=55.0), [], MONDAY)[2])
+
+
+class Publish(unittest.TestCase):
+    def run_publish(self, kind, existing=(), status="FINISHED"):
+        calls = []
+
+        def call(method, path, **params):
+            calls.append((method, path, params))
+            if path.endswith("assigned_instagram_accounts"):
+                return {"data": [{"id": "9", "username": "x"}]}
+            if method == "GET" and path == "9/media":
+                return {"data": list(existing)}
+            return {"9/media": {"id": "c1"}, "c1": {"status_code": status}, "9/media_publish": {"id": "m1"}}[path]
+
+        with mock.patch.object(autopost, "call", call), mock.patch.object(autopost, "reachable", lambda *a: True):
+            return autopost.publish(kind, "https://x/y", "Hello\n"), [c for c in calls if c[0] == "POST"]
+
+    def test_image_and_reel(self):
+        result, posts = self.run_publish("image")
+        self.assertEqual((result, len(posts), posts[0][2]["image_url"]), ("m1", 2, "https://x/y"))
+        self.assertEqual(self.run_publish("reel")[1][0][2]["media_type"], "REELS")
+
+    def test_never_twice(self):
+        result, posts = self.run_publish("image", [{"id": "old", "caption": "Hello", "media_product_type": "FEED"}])
+        self.assertEqual((result, posts), ("old", []))
+
+    def test_processing_error(self):
+        with self.assertRaises(autopost.InstagramError):
+            self.run_publish("image", status="ERROR")
+
+
+class Files(unittest.TestCase):
+    def test_workflow_offers_every_set(self):
+        root = Path(__file__).parent
+        workflow = (root / ".github/workflows/post.yml").read_text()
+        for item in json.loads((root / "data.json").read_text())["sets"]:
+            self.assertIn(item["slug"], workflow)
+
+
+if __name__ == "__main__":
+    unittest.main()
