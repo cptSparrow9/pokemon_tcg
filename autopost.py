@@ -111,6 +111,8 @@ def plan(data, posted, today, name="auto", force=False):
             name = "movers"
         elif today.weekday() == 2:
             name = next_guess(data, posted)
+        elif today.weekday() == 4 and today.day <= 7:
+            name = "etb"
         elif today.weekday() == 4 or force:
             name = next_reel(data, posted)
         else:
@@ -124,9 +126,11 @@ def plan(data, posted, today, name="auto", force=False):
         hold = f"prices are {age} days old"
     cards = [card for item in data["sets"] if name in (item["slug"], "movers", "mega-era") for card in item["cards"]]
     cards += [card for item in data["sets"] for card in item["cards"] if name == f"guess-{card['id']}"]
+    if name == "etb":
+        cards = [item["box"] for item in data["sets"] if item.get("box")]
     for card in cards:
         if card["week"] and abs(card["week"]["percent"]) > MAX_WEEKLY_CHANGE:
-            hold = f"{card['name']} {card['number']} moved {card['week']['percent']:+.1f}% in a week"
+            hold = f"{card['name']} {card.get('number', '')} moved {card['week']['percent']:+.1f}% in a week"
     return name, kind, hold
 
 

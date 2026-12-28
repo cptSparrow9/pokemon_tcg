@@ -23,6 +23,8 @@ nav a:hover { color:var(--text); }
 section { padding-top:40px; scroll-margin-top:30px; }
 section h2 { font-size:24px; margin-bottom:16px; }
 small { margin-left:8px; color:var(--muted); font-size:14px; font-weight:400; }
+.box { margin:-8px 0 16px; color:var(--muted); }
+.box a { color:var(--text); font-weight:600; }
 .cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
 .card { display:flex; flex-direction:column; min-width:0; padding:12px 12px 16px; text-align:left;
   background:var(--panel); border:1px solid transparent; border-radius:14px; }

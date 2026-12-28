@@ -30,9 +30,9 @@ class Plan(unittest.TestCase):
                 seen.append((day.strftime("%a"), name, kind))
                 posted.append({"date": day.isoformat(), "name": name, "kind": kind})
         self.assertEqual(seen, [
-            ("Mon", "movers", "reel"), ("Wed", "guess-2", "reel"), ("Fri", "mega-era", "reel"),
-            ("Mon", "movers", "reel"), ("Wed", "guess-1", "reel"), ("Fri", "ascended-heroes", "reel"),
-            ("Mon", "movers", "reel"), ("Wed", "guess-0", "reel"), ("Fri", "mega-evolution", "reel")])
+            ("Mon", "movers", "reel"), ("Wed", "guess-2", "reel"), ("Fri", "etb", "reel"),
+            ("Mon", "movers", "reel"), ("Wed", "guess-1", "reel"), ("Fri", "mega-era", "reel"),
+            ("Mon", "movers", "reel"), ("Wed", "guess-0", "reel"), ("Fri", "ascended-heroes", "reel")])
 
     def test_once_a_day(self):
         posted = [{"date": MONDAY.isoformat(), "name": "movers", "kind": "image"}]
@@ -41,7 +41,7 @@ class Plan(unittest.TestCase):
     def test_new_set_goes_next(self):
         posted = [{"date": f"2026-12-0{i}", "name": n, "kind": "reel"}
                   for i, n in enumerate(["mega-era", "ascended-heroes", "mega-evolution", "delta-reign"], 1)]
-        self.assertEqual(autopost.plan(data("2027-01-01"), posted, date(2027, 1, 1))[:2], ("flowing-fists", "reel"))
+        self.assertEqual(autopost.plan(data("2027-01-08"), posted, date(2027, 1, 8))[:2], ("flowing-fists", "reel"))
 
     def test_holds(self):
         self.assertIn("days old", autopost.plan(data("2026-12-20"), [], MONDAY)[2])

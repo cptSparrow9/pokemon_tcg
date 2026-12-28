@@ -10,7 +10,7 @@ on:
       name:
         description: "What to post (auto = the one due today, or the next set)"
         type: choice
-        options: [auto, movers, guess, mega-era, mega-evolution, phantasmal-flames, ascended-heroes, perfect-order, chaos-rising, pitch-black, 30th-celebration, delta-reign, flowing-fists]
+        options: [auto, movers, guess, etb, mega-era, mega-evolution, phantasmal-flames, ascended-heroes, perfect-order, chaos-rising, pitch-black, 30th-celebration, delta-reign, flowing-fists]
         default: auto
       kind:
         description: "auto = Reel"

@@ -348,7 +348,21 @@
       ]
      ]
     }
-   ]
+   ],
+   "box": {
+    "id": 644279,
+    "name": "Mega Evolution Elite Trainer Box [Mega Gardevoir]",
+    "url": "https://www.tcgplayer.com/product/644279/pokemon-me01-mega-evolution-mega-evolution-elite-trainer-box-mega-gardevoir",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/644279_in_1000x1000.jpg",
+    "usd": 115.3,
+    "week": null,
+    "history": [
+     [
+      "2026-12-27",
+      115.3
+     ]
+    ]
+   }
   },
   {
    "slug": "phantasmal-flames",
@@ -691,7 +705,21 @@
       ]
      ]
     }
-   ]
+   ],
+   "box": {
+    "id": 654136,
+    "name": "Phantasmal Flames Elite Trainer Box",
+    "url": "https://www.tcgplayer.com/product/654136/pokemon-me02-phantasmal-flames-phantasmal-flames-elite-trainer-box",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/654136_in_1000x1000.jpg",
+    "usd": 163.02,
+    "week": null,
+    "history": [
+     [
+      "2026-12-27",
+      163.02
+     ]
+    ]
+   }
   },
   {
    "slug": "ascended-heroes",
@@ -1034,7 +1062,21 @@
       ]
      ]
     }
-   ]
+   ],
+   "box": {
+    "id": 668496,
+    "name": "Ascended Heroes Elite Trainer Box",
+    "url": "https://www.tcgplayer.com/product/668496/pokemon-me-ascended-heroes-ascended-heroes-elite-trainer-box",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668496_in_1000x1000.jpg",
+    "usd": 133.73,
+    "week": null,
+    "history": [
+     [
+      "2026-12-27",
+      133.73
+     ]
+    ]
+   }
   },
   {
    "slug": "perfect-order",
@@ -1377,7 +1419,21 @@
       ]
      ]
     }
-   ]
+   ],
+   "box": {
+    "id": 672401,
+    "name": "Perfect Order Elite Trainer Box",
+    "url": "https://www.tcgplayer.com/product/672401/pokemon-me03-perfect-order-perfect-order-elite-trainer-box",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/672401_in_1000x1000.jpg",
+    "usd": 63.0,
+    "week": null,
+    "history": [
+     [
+      "2026-12-27",
+      63.0
+     ]
+    ]
+   }
   },
   {
    "slug": "chaos-rising",
@@ -1720,7 +1776,21 @@
       ]
      ]
     }
-   ]
+   ],
+   "box": {
+    "id": 684450,
+    "name": "Chaos Rising Elite Trainer Box",
+    "url": "https://www.tcgplayer.com/product/684450/pokemon-me04-chaos-rising-chaos-rising-elite-trainer-box",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/684450_in_1000x1000.jpg",
+    "usd": 69.63,
+    "week": null,
+    "history": [
+     [
+      "2026-12-27",
+      69.63
+     ]
+    ]
+   }
   },
   {
    "slug": "pitch-black",
@@ -2063,7 +2133,21 @@
       ]
      ]
     }
-   ]
+   ],
+   "box": {
+    "id": 692947,
+    "name": "Pitch Black Elite Trainer Box",
+    "url": "https://www.tcgplayer.com/product/692947/pokemon-me05-pitch-black-pitch-black-elite-trainer-box",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
+    "usd": 72.99,
+    "week": null,
+    "history": [
+     [
+      "2026-12-27",
+      72.99
+     ]
+    ]
+   }
   },
   {
    "slug": "30th-celebration",
@@ -2406,7 +2490,21 @@
       ]
      ]
     }
-   ]
+   ],
+   "box": {
+    "id": 704143,
+    "name": "30th Celebration Elite Trainer Box",
+    "url": "https://www.tcgplayer.com/product/704143/pokemon-me-30th-celebration-30th-celebration-elite-trainer-box",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/704143_in_1000x1000.jpg",
+    "usd": 129.13,
+    "week": null,
+    "history": [
+     [
+      "2026-12-27",
+      129.13
+     ]
+    ]
+   }
   },
   {
    "slug": "delta-reign",
@@ -2669,14 +2767,42 @@
       ]
      ]
     }
-   ]
+   ],
+   "box": {
+    "id": 712102,
+    "name": "Delta Reign Elite Trainer Box",
+    "url": "https://www.tcgplayer.com/product/712102/pokemon-me06-delta-reign-delta-reign-elite-trainer-box",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712102_in_1000x1000.jpg",
+    "usd": 72.68,
+    "week": null,
+    "history": [
+     [
+      "2026-12-27",
+      72.68
+     ]
+    ]
+   }
   },
   {
    "slug": "flowing-fists",
    "name": "Flowing Fists",
    "release": "2027-02-06",
    "released": false,
-   "cards": []
+   "cards": [],
+   "box": {
+    "id": 735050,
+    "name": "Flowing Fists Elite Trainer Box",
+    "url": "https://www.tcgplayer.com/product/735050/pokemon-me07-flowing-fists-flowing-fists-elite-trainer-box",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/735050_in_1000x1000.jpg",
+    "usd": 71.65,
+    "week": null,
+    "history": [
+     [
+      "2026-12-27",
+      71.65
+     ]
+    ]
+   }
   }
  ]
 }

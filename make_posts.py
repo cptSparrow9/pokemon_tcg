@@ -18,7 +18,7 @@ from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 import music
 
@@ -54,29 +54,37 @@ def write(draw, xy, text, size, fill=TEXT, bold=True, width=None, anchor="la"):
 
 
 @lru_cache(None)
-def art(card_id, url, width):
+def art(card_id, url, width, box=False):
     path = CACHE / f"{card_id}.jpg"
     if not path.exists():
         CACHE.mkdir(exist_ok=True)
         request = urllib.request.Request(url, headers={"User-Agent": "tcg-chase-tracker/1.0"})
         with urllib.request.urlopen(request, timeout=60) as response:
             path.write_bytes(response.read())
-    height = round(width * 88 / 63)
-    image = Image.open(path).convert("RGB").resize((width, height), Image.Resampling.LANCZOS).convert("RGBA")
+    image = Image.open(path).convert("RGB")
+    if box:
+        # Product photos have a white background and need some air around them.
+        height = round(width * 0.96)
+        photo = ImageOps.contain(image, (round(width * 0.92), round(height * 0.92)), Image.Resampling.LANCZOS)
+        image = Image.new("RGB", (width, height), "white")
+        image.paste(photo, ((width - photo.width) // 2, (height - photo.height) // 2))
+        image = image.convert("RGBA")
+    else:
+        height = round(width * 88 / 63)
+        image = image.resize((width, height), Image.Resampling.LANCZOS).convert("RGBA")
     mask = Image.new("L", (width * 4, height * 4))
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, width * 4 - 1, height * 4 - 1), round(width * 0.19), fill=255)
     image.putalpha(mask.resize((width, height), Image.Resampling.LANCZOS))
     return image
 
 
-def place(canvas, card, xy, width):
-    image = art(card["id"], card["image"], width)
-    canvas.paste(image, xy, image)
+def place(canvas, card, xy, width, middle=False):
+    """Paste the picture with its top left at xy, or with its vertical middle there."""
+    image = art(card["id"], card["image"], width, card.get("box", False))
+    canvas.paste(image, (xy[0], xy[1] - image.height // 2) if middle else xy, image)
 
 
 def change(card):
-    if not card["week"]:
-        return "New this week", MUTED
     percent = card["week"]["percent"]
     if percent == 0:
         return "0.0% this week", MUTED
@@ -85,6 +93,8 @@ def change(card):
 
 def write_change(draw, xy, card, size, width=None, center=False):
     """The arrow is drawn as a shape so it does not depend on the font having triangles."""
+    if not card["week"]:
+        return
     text, color = change(card)
     if text[0] not in "▲▼":
         write(draw, xy, text, size, color, width=width, anchor="ma" if center else "la")
@@ -104,6 +114,15 @@ def rarity(card):
     return RARITY.get(card["rarity"], card["rarity"])
 
 
+def brief(card):
+    """One short line: the set if the cards come from several, otherwise the rarity."""
+    return " · ".join(filter(None, [card.get("set") or rarity(card), card["number"]]))
+
+
+def full(card):
+    return " · ".join(filter(None, [card.get("set"), card["rarity"], card["number"]]))
+
+
 def trend(draw, box, card):
     values = [price for _, price in card["history"]]
     if len(values) < 3:
@@ -120,7 +139,14 @@ def trend(draw, box, card):
 
 
 class Story:
-    def __init__(self, data, slug, title, kicker, cards):
+    question = "Which one would you pull?"
+    picture = 520  # width of the main picture in a Reel
+    pace = CARD
+    basis = "TCGplayer market prices for ungraded cards"
+    hashtags = "#PokemonTCG #PokemonCards #MegaEvolution #ChaseCards #PokemonCanada"
+
+    def __init__(self, data, slug, title, kicker, cards, box=None):
+        self.box = box
         self.slug, self.title, self.kicker, self.cards = slug, title, kicker, cards
         self.rate = data["fx"]["usdToCad"]
         day = datetime.strptime(data["pricesUpdated"][:10], "%Y-%m-%d")
@@ -145,7 +171,7 @@ class Story:
         x, width = 474, 510
         write(draw, (x, 238), "#1", 52, GREEN)
         write(draw, (x, 310), hero["name"], 50, width=width)
-        write(draw, (x, 376), f"{hero.get('set') or hero['rarity']} · {hero['number']}", 27, MUTED, False, width)
+        write(draw, (x, 376), " · ".join(filter(None, [hero.get("set") or hero["rarity"], hero["number"]])), 27, MUTED, False, width)
         write(draw, (x, 428), self.cad(hero), 72, width=width)
         write(draw, (x, 520), self.usd(hero), 34, MUTED)
         write_change(draw, (x, 572), hero, 32, width)
@@ -161,7 +187,7 @@ class Story:
             draw.ellipse((x - 14, 758, x + 48, 820), fill=GREEN)
             write(draw, (x + 17, 789), f"#{i + 2}", 27, BG, anchor="mm")
             write(draw, (x, y), card["name"], 26, width=column)
-            write(draw, (x, y + 32), card.get("set") or f"{rarity(card)} · {card['number']}", 20, MUTED, False, column)
+            write(draw, (x, y + 32), card.get("set") or brief(card), 20, MUTED, False, column)
             write(draw, (x, y + 58), self.cad(card), 34, width=column)
             write_change(draw, (x, y + 102), card, 21, column)
         write(draw, (540, 1254), HANDLE, 28, anchor="ma")
@@ -194,9 +220,10 @@ class Story:
 
         first = self.cards[0]
         small, big = self.hook()
+        tall = 88 / 63 if not first.get("box") else 0.96
 
         # The hook: readable from the very first frame, which is also the cover.
-        hidden = Image.blend(blurred(first, 760), Image.new("RGB", (1080, 1920), BG), 0.35)
+        hidden = Image.blend(blurred(first, 760 if tall > 1 else 900), Image.new("RGB", (1080, 1920), BG), 0.35)
         draw = ImageDraw.Draw(hidden)
         write(draw, (540, 610), small, 60, width=940, anchor="ma")
         falling = self.slug == "movers" and first["week"]["percent"] < 0
@@ -209,12 +236,11 @@ class Story:
                                 (margin, margin * 16 / 9, 1080 - margin, 1920 - margin * 16 / 9))
 
         background, _ = base()
-        mystery = blurred(first, 520).crop((180, 292, 900, 1218))
+        mystery = blurred(first, self.picture).crop((0, 292, 1080, 1218))
         for rank, card in list(enumerate(self.cards, 1))[::-1]:
             slide, draw = base()
             waiting = 2 * FRAMES_PER_BEAT if rank == 1 else FRAMES_PER_BEAT
-            total = (TOP_CARD if rank == 1 else CARD) * FRAMES_PER_BEAT
-            detail = " · ".join(filter(None, [card.get("set"), card["rarity"], card["number"]]))
+            total = (TOP_CARD if rank == 1 else self.pace) * FRAMES_PER_BEAT
             for i in range(total):
                 shown = i >= waiting
                 enter = min(1, i / 9)
@@ -222,7 +248,7 @@ class Story:
                 frame = background.copy()
                 draw = ImageDraw.Draw(frame)
                 if rank == 1 and not shown:
-                    frame.paste(mystery, (180, 292))
+                    frame.paste(mystery, (0, 292))
                     draw = ImageDraw.Draw(frame)
                     write(draw, (540, 232), self.kicker.upper(), 34, GREEN, anchor="ma")
                     write(draw, (540, 274), self.title, 72, width=940, anchor="ma")
@@ -231,12 +257,11 @@ class Story:
                     # The #1 card pops in on its reveal; the others slide in.
                     since = i - waiting if rank == 1 else i
                     pop = max(0, 1 - since / 8) ** 2 * 90 if rank == 1 else 0
-                    width = 520 + 2 * round((since * 0.25 + pop) / 2)
+                    width = self.picture + 2 * round((since * 0.25 + pop) / 2)
                     slide_x = 0 if rank == 1 else round((1 - ease) * 820)
-                    height = round(width * 88 / 63)
-                    place(frame, card, ((1080 - width) // 2 + slide_x, 755 - height // 2), width)
+                    place(frame, card, ((1080 - width) // 2 + slide_x, 755), width, middle=True)
                     write(draw, (540, 1212), card["name"], 58, width=900, anchor="ma")
-                    write(draw, (540, 1284), detail, 30, MUTED, False, 900, "ma")
+                    write(draw, (540, 1284), full(card), 30, MUTED, False, 900, "ma")
                 draw.ellipse((206, 400, 346, 540), fill=GREEN)
                 write(draw, (276, 470), f"#{rank}", 60, BG, anchor="mm")
                 if shown:
@@ -252,26 +277,39 @@ class Story:
             last = frame
 
         recap, draw = base()
+        step = 950 // max(5, len(self.cards))
         for rank, card in enumerate(self.cards, 1):
-            y = 392 + (rank - 1) * 196
-            draw.rounded_rectangle((90, y, 990, y + 182), 24, fill=PANEL)
-            place(recap, card, (110, y + 13), 111)
-            write(draw, (246, y + 20), f"#{rank} {card['name']}", 36, width=410)
-            write(draw, (246, y + 70), f"{card.get('set') or rarity(card)} · {card['number']}", 26, MUTED, False, 410)
-            write_change(draw, (246, y + 114), card, 28, 410)
-            write(draw, (964, y + 44), self.cad(card), 42, width=290, anchor="ra")
-            write(draw, (964, y + 100), self.usd(card), 28, MUTED, False, anchor="ra")
-        write(draw, (540, 1386), "Which one would you pull?", 46, GREEN, width=900, anchor="ma")
-        write(draw, (540, 1448), f"Follow {HANDLE} for weekly prices", 32, width=900, anchor="ma")
-        write(draw, (540, 1500), self.source, 24, MUTED, False, 900, "ma")
+            y = 392 + (rank - 1) * step
+            middle = y + step // 2 - 6
+            draw.rounded_rectangle((90, y, 990, y + step - 12), 22, fill=PANEL)
+            if len(self.cards) > 5:
+                place(recap, card, (106, middle), 86, middle=True)
+                write(draw, (214, middle), f"#{rank} {card['name']}", 36, width=460, anchor="lm")
+                write(draw, (964, middle - 15), self.cad(card), 40, width=280, anchor="rm")
+                note = " · ".join(filter(None, [self.usd(card), card["number"]]))
+                write(draw, (964, middle + 23), note, 24, MUTED, False, anchor="rm")
+                continue
+            place(recap, card, (110, middle), 109, middle=True)
+            write(draw, (244, y + 18), f"#{rank} {card['name']}", 36, width=410)
+            write(draw, (244, y + 67), brief(card), 26, MUTED, False, 410)
+            write_change(draw, (244, y + 110), card, 28, 410)
+            write(draw, (964, y + 41), self.cad(card), 42, width=290, anchor="ra")
+            write(draw, (964, y + 97), self.usd(card), 28, MUTED, False, anchor="ra")
+        y = 1350
+        if self.box:
+            write(draw, (540, y), f"Elite Trainer Box: {self.cad(self.box)}", 38, width=900, anchor="ma")
+            y += 58
+        write(draw, (540, y), self.question, 44, GREEN, width=900, anchor="ma")
+        write(draw, (540, y + 60), f"Follow {HANDLE} for weekly prices", 32, width=900, anchor="ma")
+        write(draw, (540, y + 108), self.source, 24, MUTED, False, 900, "ma")
         for i in range(RECAP * FRAMES_PER_BEAT):
             yield Image.blend(last, recap, (i + 1) / 8) if i < 7 else recap
 
     def score(self):
         """Length in beats, where the music stops before the big reveal, and where the chimes go."""
         others = len(self.cards) - 1
-        drop = HOOK + CARD * others
-        return drop + TOP_CARD + RECAP, drop, [HOOK + CARD * i + 1 for i in range(others)]
+        drop = HOOK + self.pace * others
+        return drop + TOP_CARD + RECAP, drop, [HOOK + self.pace * i + 1 for i in range(others)]
 
     def reel(self, path):
         with tempfile.TemporaryDirectory() as folder:
@@ -289,16 +327,37 @@ class Story:
                 raise RuntimeError(f"ffmpeg failed on {path}")
 
     def caption(self):
-        lines = [f"{self.title}: {self.kicker.lower()} ({self.day})", ""]
+        lines = [f"{self.title}: {self.kicker[0].lower() + self.kicker[1:]} ({self.day})", ""]
         for rank, card in enumerate(self.cards, 1):
             week = f" ({card['week']['percent'] + 0:+.1f}% this week)" if card["week"] else ""
-            detail = ", ".join(filter(None, [card.get("set"), card["rarity"], card["number"]]))
-            lines.append(f"{rank}. {card['name']} [{detail}]: {self.cad(card)} / {self.usd(card)}{week}")
-        lines += ["", f"Which one are you chasing? Follow {HANDLE} for weekly prices.", "",
-                  f"TCGplayer market prices for ungraded cards, converted at 1 USD = {self.rate:.4f} CAD. "
+            detail = card["number"] if card.get("box") else full(card).replace(" · ", ", ")
+            detail = f" [{detail}]" if detail else ""
+            lines.append(f"{rank}. {card['name']}{detail}: {self.cad(card)} / {self.usd(card)}{week}")
+        if self.box:
+            lines += ["", f"Elite Trainer Box: {self.cad(self.box)} / {self.usd(self.box)}"]
+        lines += ["", f"{self.question} Follow {HANDLE} for weekly prices.", "",
+                  f"{self.basis}, converted at 1 USD = {self.rate:.4f} CAD. "
                   "Not financial advice.", ""]
-        tag = "" if self.slug in ("movers", "mega-era") else "#" + "".join(c for c in self.title if c.isalnum()) + " "
-        return "\n".join(lines) + f"{tag}#PokemonTCG #PokemonCards #MegaEvolution #ChaseCards #PokemonCanada\n"
+        tag = "" if self.slug in ("movers", "mega-era", "etb") else "#" + "".join(c for c in self.title if c.isalnum()) + " "
+        return "\n".join(lines) + f"{tag}{self.hashtags}\n"
+
+
+class Boxes(Story):
+    """Every set's Elite Trainer Box, ranked."""
+    question = "Which box would you open?"
+    picture = 740
+    pace = 3
+    basis = "TCGplayer market prices for the standard Elite Trainer Box (not the Pokémon Center version)"
+    hashtags = "#PokemonTCG #EliteTrainerBox #PokemonCards #MegaEvolution #PokemonCanada"
+
+    def __init__(self, data):
+        boxes = [{**item["box"], "name": item["name"], "rarity": "Elite Trainer Box", "box": True,
+                  "number": "" if item["released"] else "Pre-order"} for item in data["sets"] if item.get("box")]
+        boxes.sort(key=lambda box: -box["usd"])
+        super().__init__(data, "etb", "Elite Trainer Boxes", "Every Mega era set, ranked", boxes)
+
+    def hook(self):
+        return "One Elite Trainer Box now costs", self.cad(self.cards[0])
 
 
 class Guess(Story):
@@ -382,7 +441,7 @@ def stories(data):
     for item in data["sets"]:
         if item["cards"]:
             count = len(item["cards"])
-            found[item["slug"]] = Story(data, item["slug"], item["name"], f"Top {count} chase cards", item["cards"])
+            found[item["slug"]] = Story(data, item["slug"], item["name"], f"Top {count} chase cards", item["cards"], item.get("box"))
     movers = [{**card, "set": item["name"]} for item in data["sets"] for card in item["cards"]
               if card["week"] and card["week"]["percent"] and card["usd"] >= MOVERS_MIN_USD]
     movers.sort(key=lambda card: -abs(card["week"]["percent"]))
@@ -391,6 +450,8 @@ def stories(data):
     found["mega-era"] = Story(data, "mega-era", "Mega era", "Top 5 most expensive", everything[:5])
     for card in everything:
         found[f"guess-{card['id']}"] = Guess(data, card)
+    if sum(1 for item in data["sets"] if item.get("box")) > 1:
+        found["etb"] = Boxes(data)
     if movers:
         found["movers"] = Story(data, "movers", "Biggest movers", "Mega era · this week", movers[:5])
     return found
@@ -409,7 +470,7 @@ def build(job):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("names", nargs="*", help="set slugs, 'movers' and/or 'mega-era' (default: all)")
+    parser.add_argument("names", nargs="*", help="set slugs, 'movers', 'mega-era' and/or 'etb' (default: all)")
     parser.add_argument("--no-reel", action="store_true", help="skip the videos")
     options = parser.parse_args()
     available = stories(json.loads((ROOT / "data.json").read_text()))

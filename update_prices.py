@@ -108,6 +108,15 @@ def singles(products):
     return cards
 
 
+def trainer_boxes(products, set_name):
+    """The standard Elite Trainer Box, once per design; not cases, codes or the Pokemon Center version."""
+    pattern = re.compile(rf"{re.escape(set_name)} Elite Trainer Box( \[.+\])?")
+    return {str(p["productId"]): {
+        "id": p["productId"], "name": p["name"], "url": p["url"],
+        "image": f"https://tcgplayer-cdn.tcgplayer.com/product/{p['productId']}_in_1000x1000.jpg",
+    } for p in products if pattern.fullmatch(p["name"])}
+
+
 def exchange_rate(previous):
     try:
         row = json.loads(get(FX_URL))["observations"][-1]
@@ -196,13 +205,17 @@ def main():
         return
     today = date.fromisoformat(updated[:10])
 
-    catalog, current = {}, {}
+    catalog, current, boxes = {}, {}, {}
     for item in SETS:
-        cards, prices = {}, {}
+        cards, prices, box = {}, {}, {}
         for group in item["groups"]:
-            cards.update(singles(results(f"{BASE}/{group}/products")))
+            products = results(f"{BASE}/{group}/products")
+            cards.update(singles(products))
+            box.update(trainer_boxes(products, item["name"]))
             prices.update(market_prices(results(f"{BASE}/{group}/prices")))
         catalog[item["slug"]] = cards
+        # When a set has two designs, follow the cheaper one.
+        boxes[item["slug"]] = min(((prices[key], key, box[key]) for key in box if key in prices), default=None)
         current[item["slug"]] = {k: v for k, v in prices.items() if k in cards}
         # A new set may take a few days to get prices, but one that had them should not lose them.
         had_cards = any(entry["slug"] == item["slug"] and entry["cards"] for entry in old.get("sets", []))
@@ -211,20 +224,23 @@ def main():
 
     history[today.isoformat()] = {k: v for item in SETS if item["release"] <= today.isoformat()
                                   for k, v in top(current[item["slug"]], KEEP_PER_SET).items()}
+    history[today.isoformat()].update({entry[1]: entry[0] for entry in boxes.values() if entry})
     if options.backfill:
         print("Backfilling weekly history")
         backfill(history, {k for cards in catalog.values() for k in cards}, today, options.backfill)
 
+    def tracked(key, details, price):
+        points = [[day, history[day][key]] for day in sorted(history) if key in history[day]]
+        return {**details, "usd": price, "week": weekly_change(points, today), "history": points}
+
     sets = []
     for item in SETS:
         released = item["release"] <= today.isoformat()
-        cards = []
-        for key, price in top(current[item["slug"]], TOP_N).items() if released else []:
-            points = [[day, history[day][key]] for day in sorted(history) if key in history[day]]
-            cards.append({**catalog[item["slug"]][key], "usd": price,
-                          "week": weekly_change(points, today), "history": points})
+        cards = [tracked(key, catalog[item["slug"]][key], price)
+                 for key, price in (top(current[item["slug"]], TOP_N).items() if released else [])]
+        box = boxes[item["slug"]]
         sets.append({"slug": item["slug"], "name": item["name"], "release": item["release"],
-                     "released": released, "cards": cards})
+                     "released": released, "cards": cards, "box": box and tracked(box[1], box[2], box[0])})
 
     save(HISTORY_FILE, history, sort_keys=True, separators=(",", ":"))
     save(DATA_FILE, {"pricesUpdated": updated, "priceSource": "TCGplayer market price via TCGCSV",
@@ -235,6 +251,8 @@ def main():
         for card in item["cards"]:
             week = f"{card['week']['percent']:+.1f}%" if card["week"] else "n/a"
             print(f"  ${card['usd']:>8,.2f}  {week:>7}  {card['name']} {card['number']} ({card['rarity']})")
+        if item["box"]:
+            print(f"  ${item['box']['usd']:>8,.2f}           {item['box']['name']}")
 
 
 if __name__ == "__main__":
