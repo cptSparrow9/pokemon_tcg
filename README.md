@@ -26,7 +26,7 @@ Each set gets a folder in `out/` with `post.jpg` (1080 × 1350), `reel.mp4` (108
 
 ## Automatic posting
 
-`.github/workflows/post.yml` runs on GitHub every day around 5 pm Toronto time. It updates the prices, then publishes:
+`.github/workflows/post.yml` runs on GitHub every hour of the evening. It updates the prices, then publishes once a day at most, only between 4 pm and 11 pm Toronto time:
 
 | Day | Post |
 |---|---|

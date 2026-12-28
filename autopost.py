@@ -29,6 +29,7 @@ API = "https://graph.facebook.com/v27.0"
 REEL_ORDER = ["mega-era", "30th-celebration", "ascended-heroes", "phantasmal-flames"]
 FIRST_GUESS = 662184  # Mega Charizard X ex: famous, and not in the first Mega era Reel
 GUESS_MIN_USD = 40
+POSTING_HOURS = range(16, 23)  # Toronto time; GitHub can start a scheduled run hours late
 MAX_PRICE_AGE_DAYS = 2
 MAX_WEEKLY_CHANGE = 40  # percent; a bigger move is held for a person to look at
 
@@ -100,9 +101,11 @@ def next_guess(data, posted):
     return f"guess-{min(cards, key=turn)[0]['id']}"
 
 
-def plan(data, posted, today, name="auto", force=False):
+def plan(data, posted, today, name="auto", force=False, hour=None):
     """Return (name, kind, hold). name is None when nothing is due; hold is why a person should check it."""
     manual = name != "auto"
+    if hour is not None and hour not in POSTING_HOURS and not force and not manual:
+        return None, None, None
     if any(entry["date"] == today.isoformat() for entry in posted) and not force and not manual:
         return None, None, None
     kind = "reel"
@@ -193,12 +196,13 @@ def main():
     recorder.add_argument("status")
     options = parser.parse_args()
 
-    today = datetime.now(ZoneInfo("America/Toronto")).date()
+    now = datetime.now(ZoneInfo("America/Toronto"))
+    today = now.date()
     posted = load(POSTED_FILE, [])
     if options.command == "check":
         print(f"Connected to @{account()['username']}")
     elif options.command == "plan":
-        name, kind, hold = plan(load(ROOT / "data.json"), posted, today, options.name, options.force)
+        name, kind, hold = plan(load(ROOT / "data.json"), posted, today, options.name, options.force, now.hour)
         print(f"name={name or ''}\nkind={kind or ''}\nhold={hold or ''}")
     elif options.command == "publish":
         caption = (ROOT / "out" / options.name / "caption.txt").read_text()

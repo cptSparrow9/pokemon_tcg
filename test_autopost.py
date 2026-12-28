@@ -38,6 +38,11 @@ class Plan(unittest.TestCase):
         posted = [{"date": MONDAY.isoformat(), "name": "movers", "kind": "image"}]
         self.assertIsNone(autopost.plan(data(), posted, MONDAY)[0])
 
+    def test_only_in_posting_hours(self):
+        due = {hour for hour in range(24) if autopost.plan(data(), [], MONDAY, hour=hour)[0]}
+        self.assertEqual(due, set(range(16, 23)))
+        self.assertEqual(autopost.plan(data(), [], MONDAY, "movers", True, hour=1)[0], "movers")
+
     def test_new_set_goes_next(self):
         posted = [{"date": f"2026-12-0{i}", "name": n, "kind": "reel"}
                   for i, n in enumerate(["mega-era", "ascended-heroes", "mega-evolution", "delta-reign"], 1)]
