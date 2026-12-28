@@ -38,7 +38,7 @@ def font(size, bold=True):
 
 def write(draw, xy, text, size, fill=TEXT, bold=True, width=None, anchor="la"):
     """Draw text, shrinking it (and finally trimming it) to fit width."""
-    while width and size > 20 and draw.textlength(text, font=font(size, bold)) > width:
+    while width and size > 17 and draw.textlength(text, font=font(size, bold)) > width:
         size -= 1
     if width and draw.textlength(text, font=font(size, bold)) > width:
         while draw.textlength(text + "…", font=font(size, bold)) > width:
@@ -229,7 +229,7 @@ class Story:
     def caption(self):
         lines = [f"{self.title}: {self.kicker.lower()} ({self.day})", ""]
         for rank, card in enumerate(self.cards, 1):
-            week = f" ({card['week']['percent']:+.1f}% this week)" if card["week"] else ""
+            week = f" ({card['week']['percent'] + 0:+.1f}% this week)" if card["week"] else ""
             detail = ", ".join(filter(None, [card.get("set"), card["rarity"], card["number"]]))
             lines.append(f"{rank}. {card['name']} [{detail}]: {self.cad(card)} / {self.usd(card)}{week}")
         lines += ["", "Which one are you chasing?", "",
