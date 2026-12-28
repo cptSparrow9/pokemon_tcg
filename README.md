@@ -31,7 +31,7 @@ Each set gets a folder in `out/` with `post.jpg` (1080 × 1350), `reel.mp4` (108
 | Day | Post |
 |---|---|
 | Monday | A Reel of the week's biggest movers |
-| Friday | A Reel: the era's five most expensive cards, then one set each week |
+| Wednesday and Friday | A Reel of the next set, or of the era's five most expensive cards |
 
 New sets go to the front of the Reel rotation; otherwise the one that ran longest ago is next (`posted.json` keeps track).
 

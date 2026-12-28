@@ -25,7 +25,7 @@ ROOT = Path(__file__).parent
 POSTED_FILE = ROOT / "posted.json"
 API = "https://graph.facebook.com/v27.0"
 
-# Friday Reels start in this order; after that, whichever ran longest ago goes next.
+# Wednesday and Friday Reels start in this order; after that, whichever ran longest ago goes next.
 REEL_ORDER = ["mega-era", "30th-celebration", "ascended-heroes", "phantasmal-flames"]
 MAX_PRICE_AGE_DAYS = 2
 MAX_WEEKLY_CHANGE = 40  # percent; a bigger move is held for a person to look at
@@ -92,7 +92,7 @@ def plan(data, posted, today, name="auto", force=False):
     if not manual:
         if today.weekday() == 0:
             name = "movers"
-        elif today.weekday() == 4 or force:
+        elif today.weekday() in (2, 4) or force:
             name = next_reel(data, posted)
         else:
             return None, None, None

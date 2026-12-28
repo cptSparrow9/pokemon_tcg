@@ -28,9 +28,9 @@ class Plan(unittest.TestCase):
                 seen.append((day.strftime("%a"), name, kind))
                 posted.append({"date": day.isoformat(), "name": name, "kind": kind})
         self.assertEqual(seen, [
-            ("Mon", "movers", "reel"), ("Fri", "mega-era", "reel"),
-            ("Mon", "movers", "reel"), ("Fri", "ascended-heroes", "reel"),
-            ("Mon", "movers", "reel"), ("Fri", "mega-evolution", "reel")])
+            ("Mon", "movers", "reel"), ("Wed", "mega-era", "reel"), ("Fri", "ascended-heroes", "reel"),
+            ("Mon", "movers", "reel"), ("Wed", "mega-evolution", "reel"), ("Fri", "delta-reign", "reel"),
+            ("Mon", "movers", "reel"), ("Wed", "mega-era", "reel"), ("Fri", "ascended-heroes", "reel")])
 
     def test_once_a_day(self):
         posted = [{"date": MONDAY.isoformat(), "name": "movers", "kind": "image"}]
