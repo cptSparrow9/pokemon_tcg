@@ -88,12 +88,12 @@ def plan(data, posted, today, name="auto", force=False):
     manual = name != "auto"
     if any(entry["date"] == today.isoformat() for entry in posted) and not force and not manual:
         return None, None, None
-    kind = "image"
+    kind = "reel"
     if not manual:
         if today.weekday() == 0:
             name = "movers"
         elif today.weekday() == 4 or force:
-            name, kind = next_reel(data, posted), "reel"
+            name = next_reel(data, posted)
         else:
             return None, None, None
 

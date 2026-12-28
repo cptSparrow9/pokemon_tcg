@@ -13,7 +13,7 @@ on:
         options: [auto, movers, mega-era, mega-evolution, phantasmal-flames, ascended-heroes, perfect-order, chaos-rising, pitch-black, 30th-celebration, delta-reign, flowing-fists]
         default: auto
       kind:
-        description: "auto = Reel, or image if you picked a name"
+        description: "auto = Reel"
         type: choice
         options: [auto, image, reel]
         default: auto
