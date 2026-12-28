@@ -347,7 +347,7 @@ class Story:
         lines += ["", f"{self.question} Follow {HANDLE} for weekly prices.", "",
                   f"{self.basis}, converted at 1 USD = {self.rate:.4f} CAD. "
                   "Not financial advice.", ""]
-        tag = "" if self.slug in ("movers", "mega-era", "etb") else "#" + "".join(c for c in self.title if c.isalnum()) + " "
+        tag = "" if self.slug in ("movers", "mega-era", "etb", "etb-center") else "#" + "".join(c for c in self.title if c.isalnum()) + " "
         return "\n".join(lines) + f"{tag}{self.hashtags}\n"
 
 
@@ -359,14 +359,27 @@ class Boxes(Story):
     basis = "TCGplayer market prices for the standard Elite Trainer Box (not the Pokémon Center version)"
     hashtags = "#PokemonTCG #EliteTrainerBox #PokemonCards #MegaEvolution #PokemonCanada"
 
+    key, slug, title, kicker = "box", "etb", "Elite Trainer Boxes", "Every Mega era set, ranked"
+    label = "Elite Trainer Box"
+
     def __init__(self, data):
-        boxes = [{**item["box"], "name": item["name"], "rarity": "Elite Trainer Box", "box": True,
-                  "number": "" if item["released"] else "Pre-order"} for item in data["sets"] if item.get("box")]
+        boxes = [{**item[self.key], "name": item["name"], "rarity": self.label, "box": True,
+                  "number": "" if item["released"] else "Pre-order",
+                  # Few pre-orders sell, so their weekly change is mostly noise.
+                  "week": item[self.key]["week"] if item["released"] else None} for item in data["sets"] if item.get(self.key)]
         boxes.sort(key=lambda box: -box["usd"])
-        super().__init__(data, "etb", "Elite Trainer Boxes", "Every Mega era set, ranked", boxes)
+        super().__init__(data, self.slug, self.title, self.kicker, boxes)
 
     def hook(self):
-        return "One Elite Trainer Box now costs", self.cad(self.cards[0])
+        return f"One {self.label} now costs", self.cad(self.cards[0])
+
+
+class CenterBoxes(Boxes):
+    """The same ranking for the versions sold by Pokémon Center."""
+    key, slug, title, kicker = "centerBox", "etb-center", "Pokémon Center ETBs", "Every Mega era set, ranked"
+    label = "Pokémon Center ETB"
+    basis = "TCGplayer market prices (resale, not Pokémon Center's own price) for the Pokémon Center Elite Trainer Box"
+    hashtags = "#PokemonTCG #PokemonCenter #EliteTrainerBox #MegaEvolution #PokemonCanada"
 
 
 class Guess(Story):
@@ -462,8 +475,9 @@ def stories(data):
     found["mega-era"] = Story(data, "mega-era", "Mega era", "Top 5 most expensive", everything[:5])
     for card in everything:
         found[f"guess-{card['id']}"] = Guess(data, card)
-    if sum(1 for item in data["sets"] if item.get("box")) > 1:
-        found["etb"] = Boxes(data)
+    for kind in (Boxes, CenterBoxes):
+        if sum(1 for item in data["sets"] if item.get(kind.key)) > 1:
+            found[kind.slug] = kind(data)
     if movers:
         found["movers"] = Story(data, "movers", "Biggest movers", "Mega era · this week", movers[:5])
     return found
@@ -482,7 +496,7 @@ def build(job):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("names", nargs="*", help="set slugs, 'movers', 'mega-era' and/or 'etb' (default: all)")
+    parser.add_argument("names", nargs="*", help="set slugs, 'movers', 'mega-era', 'etb' and/or 'etb-center' (default: all)")
     parser.add_argument("--no-reel", action="store_true", help="skip the videos")
     options = parser.parse_args()
     available = stories(json.loads((ROOT / "data.json").read_text()))

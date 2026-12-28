@@ -108,9 +108,14 @@ def singles(products):
     return cards
 
 
-def trainer_boxes(products, set_name):
-    """The standard Elite Trainer Box, once per design; not cases, codes or the Pokemon Center version."""
-    pattern = re.compile(rf"{re.escape(set_name)} Elite Trainer Box( \[.+\])?")
+# Name in data.json -> how TCGplayer names that Elite Trainer Box after the set name.
+BOX_KINDS = {"box": r"Elite Trainer Box( \[.+\])?",
+             "centerBox": r"Pokemon Center Elite Trainer Box( \(Exclusive\))?( \[.+\])?"}
+
+
+def trainer_boxes(products, set_name, kind):
+    """One kind of Elite Trainer Box, once per design; not cases or code cards."""
+    pattern = re.compile(rf"{re.escape(set_name)} {BOX_KINDS[kind]}")
     return {str(p["productId"]): {
         "id": p["productId"], "name": p["name"], "url": p["url"],
         "image": f"https://tcgplayer-cdn.tcgplayer.com/product/{p['productId']}_in_1000x1000.jpg",
@@ -207,15 +212,17 @@ def main():
 
     catalog, current, boxes = {}, {}, {}
     for item in SETS:
-        cards, prices, box = {}, {}, {}
+        cards, prices, found = {}, {}, {kind: {} for kind in BOX_KINDS}
         for group in item["groups"]:
             products = results(f"{BASE}/{group}/products")
             cards.update(singles(products))
-            box.update(trainer_boxes(products, item["name"]))
+            for kind in BOX_KINDS:
+                found[kind].update(trainer_boxes(products, item["name"], kind))
             prices.update(market_prices(results(f"{BASE}/{group}/prices")))
         catalog[item["slug"]] = cards
         # When a set has two designs, follow the cheaper one.
-        boxes[item["slug"]] = min(((prices[key], key, box[key]) for key in box if key in prices), default=None)
+        boxes[item["slug"]] = {kind: min(((prices[key], key, box[key]) for key in box if key in prices), default=None)
+                               for kind, box in found.items()}
         current[item["slug"]] = {k: v for k, v in prices.items() if k in cards}
         # A new set may take a few days to get prices, but one that had them should not lose them.
         had_cards = any(entry["slug"] == item["slug"] and entry["cards"] for entry in old.get("sets", []))
@@ -224,7 +231,7 @@ def main():
 
     history[today.isoformat()] = {k: v for item in SETS if item["release"] <= today.isoformat()
                                   for k, v in top(current[item["slug"]], KEEP_PER_SET).items()}
-    history[today.isoformat()].update({entry[1]: entry[0] for entry in boxes.values() if entry})
+    history[today.isoformat()].update({entry[1]: entry[0] for kinds in boxes.values() for entry in kinds.values() if entry})
     if options.backfill:
         print("Backfilling weekly history")
         backfill(history, {k for cards in catalog.values() for k in cards}, today, options.backfill)
@@ -238,9 +245,10 @@ def main():
         released = item["release"] <= today.isoformat()
         cards = [tracked(key, catalog[item["slug"]][key], price)
                  for key, price in (top(current[item["slug"]], TOP_N).items() if released else [])]
-        box = boxes[item["slug"]]
+        tracked_boxes = {kind: entry and tracked(entry[1], entry[2], entry[0])
+                         for kind, entry in boxes[item["slug"]].items()}
         sets.append({"slug": item["slug"], "name": item["name"], "release": item["release"],
-                     "released": released, "cards": cards, "box": box and tracked(box[1], box[2], box[0])})
+                     "released": released, "cards": cards, **tracked_boxes})
 
     save(HISTORY_FILE, history, sort_keys=True, separators=(",", ":"))
     save(DATA_FILE, {"pricesUpdated": updated, "priceSource": "TCGplayer market price via TCGCSV",
@@ -251,8 +259,9 @@ def main():
         for card in item["cards"]:
             week = f"{card['week']['percent']:+.1f}%" if card["week"] else "n/a"
             print(f"  ${card['usd']:>8,.2f}  {week:>7}  {card['name']} {card['number']} ({card['rarity']})")
-        if item["box"]:
-            print(f"  ${item['box']['usd']:>8,.2f}           {item['box']['name']}")
+        for box in filter(None, (item[kind] for kind in BOX_KINDS)):
+            week = f"{box['week']['percent']:+.1f}%" if box["week"] else "n/a"
+            print(f"  ${box['usd']:>8,.2f}  {week:>7}  {box['name']}")
 
 
 if __name__ == "__main__":

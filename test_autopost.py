@@ -16,7 +16,7 @@ def data(updated="2026-12-28", percent=1.0, empty=()):
         return {"id": i, "name": "Mew", "number": "1/1", "usd": 100 + i, "week": {"percent": percent}}
 
     return {"pricesUpdated": updated + "T20:00:00+0000",
-            "sets": [{"slug": s, "cards": [] if s in empty else [card(i)]} for i, s in enumerate(slugs)]}
+            "sets": [{"slug": s, "released": s not in empty, "cards": [] if s in empty else [card(i)]} for i, s in enumerate(slugs)]}
 
 
 class Plan(unittest.TestCase):
@@ -47,7 +47,11 @@ class Plan(unittest.TestCase):
         friday = date(2027, 1, 1)
         posted = [{"date": "2026-12-28", "name": "etb", "kind": "reel", "status": "publish"}]
         self.assertEqual(autopost.plan(data("2027-01-01"), posted, friday)[0], "mega-era")
+        self.assertEqual(autopost.plan(data("2027-02-05"), posted, date(2027, 2, 5))[0], "etb-center")
+        posted.append({**posted[0], "name": "etb-center"})
+        self.assertEqual(autopost.plan(data("2027-01-01"), posted, friday)[0], "mega-era")
         self.assertEqual(autopost.plan(data("2027-02-05"), posted, date(2027, 2, 5))[0], "etb")
+        posted.pop()
         posted[0]["status"] = "draft"
         self.assertEqual(autopost.plan(data("2027-01-01"), posted, friday)[0], "etb")
 
@@ -60,6 +64,14 @@ class Plan(unittest.TestCase):
         self.assertIn("days old", autopost.plan(data("2026-12-20"), [], MONDAY)[2])
         self.assertIn("+55.0%", autopost.plan(data(percent=55.0), [], MONDAY)[2])
         self.assertIn("+55.0%", autopost.plan(data(percent=55.0), [], MONDAY, "guess")[2])
+
+    def test_box_hold_ignores_preorders(self):
+        for name, key in autopost.BOX_REELS.items():
+            prices = data(empty=["flowing-fists"])
+            prices["sets"][-1][key] = {"name": "Box", "usd": 195, "week": {"percent": -60.0}}
+            self.assertIsNone(autopost.plan(prices, [], MONDAY, name)[2])
+            prices["sets"][0][key] = prices["sets"][-1][key]
+            self.assertIn("-60.0%", autopost.plan(prices, [], MONDAY, name)[2])
 
 
 class Publish(unittest.TestCase):

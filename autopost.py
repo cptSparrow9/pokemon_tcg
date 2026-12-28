@@ -30,6 +30,7 @@ REEL_ORDER = ["mega-era", "30th-celebration", "ascended-heroes", "phantasmal-fla
 FIRST_GUESS = 662184  # Mega Charizard X ex: famous, and not in the first Mega era Reel
 GUESS_MIN_USD = 40
 POSTING_HOURS = range(16, 23)  # Toronto time; GitHub can start a scheduled run hours late
+BOX_REELS = {"etb": "box", "etb-center": "centerBox"}  # they take turns; the values are keys in data.json
 BOX_GAP_DAYS = 14  # skip the monthly box Reel if one went out this recently
 MAX_PRICE_AGE_DAYS = 2
 MAX_WEEKLY_CHANGE = 40  # percent; a bigger move is held for a person to look at
@@ -102,10 +103,16 @@ def next_guess(data, posted):
     return f"guess-{min(cards, key=turn)[0]['id']}"
 
 
+def next_boxes(posted):
+    """The box ranking that was published longest ago."""
+    return min(BOX_REELS, key=lambda name: max(
+        (e["date"] for e in posted if e["name"] == name and e.get("status") != "draft"), default=""))
+
+
 def boxes_due(posted, today):
-    """First Friday of the month, unless the box ranking was published recently."""
+    """First Friday of the month, unless a box ranking was published recently."""
     since = (today - timedelta(days=BOX_GAP_DAYS)).isoformat()
-    recent = any(e["name"] == "etb" and e.get("status") != "draft" and e["date"] > since for e in posted)
+    recent = any(e["name"] in BOX_REELS and e.get("status") != "draft" and e["date"] > since for e in posted)
     return today.weekday() == 4 and today.day <= 7 and not recent
 
 
@@ -123,7 +130,7 @@ def plan(data, posted, today, name="auto", force=False, hour=None):
         elif today.weekday() == 2:
             name = next_guess(data, posted)
         elif boxes_due(posted, today):
-            name = "etb"
+            name = next_boxes(posted)
         elif today.weekday() == 4 or force:
             name = next_reel(data, posted)
         else:
@@ -137,8 +144,9 @@ def plan(data, posted, today, name="auto", force=False, hour=None):
         hold = f"prices are {age} days old"
     cards = [card for item in data["sets"] if name in (item["slug"], "movers", "mega-era") for card in item["cards"]]
     cards += [card for item in data["sets"] for card in item["cards"] if name == f"guess-{card['id']}"]
-    if name == "etb":
-        cards = [item["box"] for item in data["sets"] if item.get("box")]
+    if name in BOX_REELS:
+        cards = [item[BOX_REELS[name]] for item in data["sets"]
+                 if item["released"] and item.get(BOX_REELS[name])]
     for card in cards:
         if card["week"] and abs(card["week"]["percent"]) > MAX_WEEKLY_CHANGE:
             hold = f"{card['name']} {card.get('number', '')} moved {card['week']['percent']:+.1f}% in a week"

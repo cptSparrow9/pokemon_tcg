@@ -30,8 +30,8 @@ function cardMarkup(card, rank) {
     </button>`;
 }
 
-const boxMarkup = (box) => box
-  ? `<p class="box">Elite Trainer Box: <a href="${escape(box.url)}" target="_blank" rel="noopener">${money(box.usd)}</a> ${box.week ? weekMarkup(box) : ""}</p>` : "";
+const boxMarkup = (box, label) => box
+  ? `<p class="box">${label}: <a href="${escape(box.url)}" target="_blank" rel="noopener">${money(box.usd)}</a> ${box.week ? weekMarkup(box) : ""}</p>` : "";
 
 function render() {
   const { sets, fx, pricesUpdated, priceSource } = state.data;
@@ -43,8 +43,8 @@ function render() {
     <section id="${set.slug}">
       <h2>${escape(set.name)} <small>${set.released ? "Released" : "Releases"} ${day(set.release)}</small></h2>
       ${set.cards.length
-        ? `${boxMarkup(set.box)}<div class="cards">${set.cards.map((card, i) => cardMarkup(card, i + 1)).join("")}</div>`
-        : `${boxMarkup(set.box)}<p class="upcoming">The top 5 will appear here once the set is out and its cards have market prices.</p>`}
+        ? `${boxMarkup(set.box, "Elite Trainer Box")}${boxMarkup(set.centerBox, "Pokémon Center Elite Trainer Box")}<div class="cards">${set.cards.map((card, i) => cardMarkup(card, i + 1)).join("")}</div>`
+        : `${boxMarkup(set.box, "Elite Trainer Box")}${boxMarkup(set.centerBox, "Pokémon Center Elite Trainer Box")}<p class="upcoming">The top 5 will appear here once the set is out and its cards have market prices.</p>`}
     </section>`).join("");
   if (state.open) renderDialog();
 }
