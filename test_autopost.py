@@ -18,9 +18,9 @@ def data(updated="2026-12-28", percent=1.0, empty=()):
 
 
 class Plan(unittest.TestCase):
-    def test_two_weeks(self):
+    def test_three_weeks(self):
         posted, seen = [], []
-        for offset in range(14):
+        for offset in range(21):
             day = MONDAY + timedelta(days=offset)
             name, kind, hold = autopost.plan(data(day.isoformat(), empty=["flowing-fists"]), posted, day)
             self.assertIsNone(hold)
@@ -28,17 +28,18 @@ class Plan(unittest.TestCase):
                 seen.append((day.strftime("%a"), name, kind))
                 posted.append({"date": day.isoformat(), "name": name, "kind": kind})
         self.assertEqual(seen, [
-            ("Mon", "movers", "image"), ("Wed", "ascended-heroes", "image"), ("Fri", "ascended-heroes", "reel"),
-            ("Mon", "movers", "image"), ("Wed", "mega-evolution", "image"), ("Fri", "mega-evolution", "reel")])
+            ("Mon", "movers", "image"), ("Fri", "mega-era", "reel"),
+            ("Mon", "movers", "image"), ("Fri", "ascended-heroes", "reel"),
+            ("Mon", "movers", "image"), ("Fri", "mega-evolution", "reel")])
 
     def test_once_a_day(self):
         posted = [{"date": MONDAY.isoformat(), "name": "movers", "kind": "image"}]
         self.assertIsNone(autopost.plan(data(), posted, MONDAY)[0])
 
     def test_new_set_goes_next(self):
-        posted = [{"date": f"2026-12-0{i}", "name": n, "kind": "image"}
-                  for i, n in enumerate(["ascended-heroes", "mega-evolution", "delta-reign"], 1)]
-        self.assertEqual(autopost.plan(data("2026-12-30"), posted, date(2026, 12, 30))[0], "flowing-fists")
+        posted = [{"date": f"2026-12-0{i}", "name": n, "kind": "reel"}
+                  for i, n in enumerate(["mega-era", "ascended-heroes", "mega-evolution", "delta-reign"], 1)]
+        self.assertEqual(autopost.plan(data("2027-01-01"), posted, date(2027, 1, 1))[:2], ("flowing-fists", "reel"))
 
     def test_holds(self):
         self.assertIn("days old", autopost.plan(data("2026-12-20"), [], MONDAY)[2])

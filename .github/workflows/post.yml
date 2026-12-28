@@ -8,12 +8,12 @@ on:
   workflow_dispatch:
     inputs:
       name:
-        description: "What to post (auto = next in the rotation)"
+        description: "What to post (auto = movers on Monday, otherwise the next Reel)"
         type: choice
-        options: [auto, movers, mega-evolution, phantasmal-flames, ascended-heroes, perfect-order, chaos-rising, pitch-black, 30th-celebration, delta-reign, flowing-fists]
+        options: [auto, movers, mega-era, mega-evolution, phantasmal-flames, ascended-heroes, perfect-order, chaos-rising, pitch-black, 30th-celebration, delta-reign, flowing-fists]
         default: auto
       kind:
-        description: "auto = Reel on Fridays, image otherwise"
+        description: "auto = Reel, or image if you picked a name"
         type: choice
         options: [auto, image, reel]
         default: auto
@@ -64,7 +64,6 @@ jobs:
           KIND: ${{ inputs.kind || 'auto' }}
           INPUT_MODE: ${{ inputs.mode }}
           DRAFT_MODE: ${{ vars.DRAFT_MODE }}
-          AUTO_REELS: ${{ vars.AUTO_REELS }}
           MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           args=(--name "$NAME")
@@ -78,8 +77,9 @@ jobs:
           if [ "$MANUAL" = "true" ]; then
             # Choosing "publish" yourself is the review, so it also overrides a hold.
             if [ "$INPUT_MODE" = "publish" ]; then mode=publish; fi
-          elif [ "$DRAFT_MODE" = "false" ] && [ -z "$hold" ]; then
-            if [ "$kind" = "image" ] || [ "$AUTO_REELS" = "true" ]; then mode=publish; fi
+          # Scheduled posts publish by themselves unless held, or DRAFT_MODE is set to true.
+          elif [ "$DRAFT_MODE" != "true" ] && [ -z "$hold" ]; then
+            mode=publish
           fi
           { echo "name=$name"; echo "kind=$kind"; echo "hold=$hold"; echo "mode=$mode"; } >> "$GITHUB_OUTPUT"
           echo "Today: ${name:-nothing} $kind ($mode)"

@@ -25,7 +25,8 @@ ROOT = Path(__file__).parent
 POSTED_FILE = ROOT / "posted.json"
 API = "https://graph.facebook.com/v27.0"
 
-FIRST_SET = "ascended-heroes"  # opens the rotation; after that, the set posted longest ago goes next
+# Friday Reels start in this order; after that, whichever ran longest ago goes next.
+REEL_ORDER = ["mega-era", "30th-celebration", "ascended-heroes", "phantasmal-flames"]
 MAX_PRICE_AGE_DAYS = 2
 MAX_WEEKLY_CHANGE = 40  # percent; a bigger move is held for a person to look at
 
@@ -72,8 +73,14 @@ def account():
     return found[0]
 
 
-def last_posted(posted, name):
-    return max((entry["date"] for entry in posted if entry["name"] == name), default="")
+def next_reel(data, posted):
+    names = ["mega-era"] + [item["slug"] for item in data["sets"] if item["cards"]]
+
+    def turn(name):
+        last = max((e["date"] for e in posted if e["name"] == name and e["kind"] == "reel"), default="")
+        return last, REEL_ORDER.index(name) if name in REEL_ORDER else len(REEL_ORDER)
+
+    return min(names, key=turn)
 
 
 def plan(data, posted, today, name="auto", force=False):
@@ -81,21 +88,12 @@ def plan(data, posted, today, name="auto", force=False):
     manual = name != "auto"
     if any(entry["date"] == today.isoformat() for entry in posted) and not force and not manual:
         return None, None, None
-    ready = [item["slug"] for item in data["sets"] if item["cards"]]
     kind = "image"
     if not manual:
-        next_set = min(ready, key=lambda slug: (last_posted(posted, slug), slug != FIRST_SET))
-        weekday = today.weekday()
-        if weekday == 0:
+        if today.weekday() == 0:
             name = "movers"
-        elif weekday == 2:
-            name = next_set
-        elif weekday == 4:
-            # The Reel for Wednesday's set.
-            recent = [entry["name"] for entry in posted if entry["name"] in ready and entry["kind"] == "image"]
-            name, kind = (recent[-1] if recent else next_set), "reel"
-        elif force:
-            name = next_set
+        elif today.weekday() == 4 or force:
+            name, kind = next_reel(data, posted), "reel"
         else:
             return None, None, None
 
@@ -103,7 +101,7 @@ def plan(data, posted, today, name="auto", force=False):
     age = (today - datetime.fromisoformat(data["pricesUpdated"][:10]).date()).days
     if age > MAX_PRICE_AGE_DAYS:
         hold = f"prices are {age} days old"
-    cards = [card for item in data["sets"] if name in (item["slug"], "movers") for card in item["cards"]]
+    cards = [card for item in data["sets"] if name in (item["slug"], "movers", "mega-era") for card in item["cards"]]
     for card in cards:
         if card["week"] and abs(card["week"]["percent"]) > MAX_WEEKLY_CHANGE:
             hold = f"{card['name']} {card['number']} moved {card['week']['percent']:+.1f}% in a week"
