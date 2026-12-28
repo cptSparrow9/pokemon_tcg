@@ -66,6 +66,10 @@ class Publish(unittest.TestCase):
         self.assertEqual((result, len(posts), posts[0][2]["image_url"]), ("m1", 2, "https://x/y"))
         self.assertEqual(self.run_publish("reel")[1][0][2]["media_type"], "REELS")
 
+    def test_story_has_no_caption(self):
+        posts = self.run_publish("story", [{"id": "old", "caption": "Hello", "media_product_type": "FEED"}])[1]
+        self.assertEqual(posts[0][2], {"media_type": "STORIES", "video_url": "https://x/y"})
+
     def test_never_twice(self):
         result, posts = self.run_publish("image", [{"id": "old", "caption": "Hello", "media_product_type": "FEED"}])
         self.assertEqual((result, posts), ("old", []))

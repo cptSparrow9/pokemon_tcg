@@ -130,6 +130,16 @@ jobs:
           git pull -q --rebase origin main
           git push -q origin HEAD:main
 
+      # After recording, so a Story problem can never cause the Reel to be posted again.
+      - name: Share it to the Story
+        if: steps.plan.outputs.name != '' && steps.plan.outputs.mode == 'publish'
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          NAME: ${{ steps.plan.outputs.name }}
+          URL: ${{ steps.media.outputs.video }}
+        run: python autopost.py publish "$NAME" story "$URL"
+
       - name: Send the draft for review
         if: steps.plan.outputs.name != '' && steps.plan.outputs.mode == 'draft'
         env:

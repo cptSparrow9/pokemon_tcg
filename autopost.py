@@ -125,19 +125,21 @@ def reachable(url, kind):
 
 
 def publish(kind, url, caption):
-    media_type = "video/" if kind == "reel" else "image/"
+    media_type = "image/" if kind == "image" else "video/"
     wait_until(lambda: reachable(url, media_type), 30, 10, f"{url} is not publicly reachable as {media_type}")
     user = account()["id"]
 
-    # A rerun after a crash must not post twice.
-    for item in call("GET", f"{user}/media", fields="caption,media_product_type", limit=10).get("data", []):
+    # A rerun after a crash must not post twice. Stories have no caption to compare.
+    for item in [] if kind == "story" else call("GET", f"{user}/media", fields="caption,media_product_type", limit=10).get("data", []):
         same_kind = (item.get("media_product_type") == "REELS") == (kind == "reel")
         if same_kind and (item.get("caption") or "").strip() == caption.strip():
             print("Already on Instagram; not posting it again")
             return item["id"]
 
-    media = {"media_type": "REELS", "video_url": url, "share_to_feed": "true"} if kind == "reel" else {"image_url": url}
-    container = call("POST", f"{user}/media", caption=caption, **media)["id"]
+    media = {"image": {"image_url": url, "caption": caption},
+             "reel": {"media_type": "REELS", "video_url": url, "share_to_feed": "true", "caption": caption},
+             "story": {"media_type": "STORIES", "video_url": url}}[kind]
+    container = call("POST", f"{user}/media", **media)["id"]
 
     def finished():
         status = call("GET", container, fields="status_code").get("status_code")
@@ -160,7 +162,7 @@ def main():
     recorder = commands.add_parser("record")
     for command in (publisher, recorder):
         command.add_argument("name")
-        command.add_argument("kind", choices=["image", "reel"])
+        command.add_argument("kind", choices=["image", "reel", "story"])
     publisher.add_argument("url")
     recorder.add_argument("status")
     options = parser.parse_args()

@@ -33,6 +33,8 @@ Each set gets a folder in `out/` with `post.jpg` (1080 × 1350), `reel.mp4` (108
 | Monday | A Reel of the week's biggest movers |
 | Wednesday and Friday | A Reel of the next set, or of the era's five most expensive cards |
 
+Each published Reel is also shared to the Story.
+
 New sets go to the front of the Reel rotation; otherwise the one that ran longest ago is next (`posted.json` keeps track).
 
 - **Reels need GitHub Pages:** Settings > Pages > Deploy from a branch, branch `post-images`, folder `/ (root)`. Instagram downloads the video from there.
