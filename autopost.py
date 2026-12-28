@@ -17,7 +17,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -30,6 +30,7 @@ REEL_ORDER = ["mega-era", "30th-celebration", "ascended-heroes", "phantasmal-fla
 FIRST_GUESS = 662184  # Mega Charizard X ex: famous, and not in the first Mega era Reel
 GUESS_MIN_USD = 40
 POSTING_HOURS = range(16, 23)  # Toronto time; GitHub can start a scheduled run hours late
+BOX_GAP_DAYS = 14  # skip the monthly box Reel if one went out this recently
 MAX_PRICE_AGE_DAYS = 2
 MAX_WEEKLY_CHANGE = 40  # percent; a bigger move is held for a person to look at
 
@@ -101,6 +102,13 @@ def next_guess(data, posted):
     return f"guess-{min(cards, key=turn)[0]['id']}"
 
 
+def boxes_due(posted, today):
+    """First Friday of the month, unless the box ranking was published recently."""
+    since = (today - timedelta(days=BOX_GAP_DAYS)).isoformat()
+    recent = any(e["name"] == "etb" and e.get("status") != "draft" and e["date"] > since for e in posted)
+    return today.weekday() == 4 and today.day <= 7 and not recent
+
+
 def plan(data, posted, today, name="auto", force=False, hour=None):
     """Return (name, kind, hold). name is None when nothing is due; hold is why a person should check it."""
     manual = name != "auto"
@@ -114,7 +122,7 @@ def plan(data, posted, today, name="auto", force=False, hour=None):
             name = "movers"
         elif today.weekday() == 2:
             name = next_guess(data, posted)
-        elif today.weekday() == 4 and today.day <= 7:
+        elif boxes_due(posted, today):
             name = "etb"
         elif today.weekday() == 4 or force:
             name = next_reel(data, posted)

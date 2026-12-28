@@ -43,6 +43,14 @@ class Plan(unittest.TestCase):
         self.assertEqual(due, set(range(16, 23)))
         self.assertEqual(autopost.plan(data(), [], MONDAY, "movers", True, hour=1)[0], "movers")
 
+    def test_no_second_box_reel_soon_after_one(self):
+        friday = date(2027, 1, 1)
+        posted = [{"date": "2026-12-28", "name": "etb", "kind": "reel", "status": "publish"}]
+        self.assertEqual(autopost.plan(data("2027-01-01"), posted, friday)[0], "mega-era")
+        self.assertEqual(autopost.plan(data("2027-02-05"), posted, date(2027, 2, 5))[0], "etb")
+        posted[0]["status"] = "draft"
+        self.assertEqual(autopost.plan(data("2027-01-01"), posted, friday)[0], "etb")
+
     def test_new_set_goes_next(self):
         posted = [{"date": f"2026-12-0{i}", "name": n, "kind": "reel"}
                   for i, n in enumerate(["mega-era", "ascended-heroes", "mega-evolution", "delta-reign"], 1)]

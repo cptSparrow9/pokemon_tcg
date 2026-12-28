@@ -33,7 +33,7 @@ Each set gets a folder in `out/` with `post.jpg` (1080 × 1350), `reel.mp4` (108
 | Monday | A Reel of the week's biggest movers |
 | Wednesday | A "guess the price" Reel: one card, three prices, a countdown and the answer |
 | Friday | A Reel of the next set, or of the era's five most expensive cards |
-| First Friday of the month | Instead, a Reel ranking every set's Elite Trainer Box |
+| First Friday of the month | Instead, a Reel ranking every set's Elite Trainer Box (skipped if one was published in the last 14 days) |
 
 Each published Reel is also shared to the Story.
 
