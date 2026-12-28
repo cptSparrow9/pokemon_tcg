@@ -31,7 +31,8 @@ Each set gets a folder in `out/` with `post.jpg` (1080 × 1350), `reel.mp4` (108
 | Day | Post |
 |---|---|
 | Monday | A Reel of the week's biggest movers |
-| Wednesday and Friday | A Reel of the next set, or of the era's five most expensive cards |
+| Wednesday | A "guess the price" Reel: one card, three prices, a countdown and the answer |
+| Friday | A Reel of the next set, or of the era's five most expensive cards |
 
 Each published Reel is also shared to the Story.
 

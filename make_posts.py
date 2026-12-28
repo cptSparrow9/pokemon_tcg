@@ -9,6 +9,7 @@ Each one lands in out/<name>/ as post.jpg (1080x1350), reel.mp4 (1080x1920) and 
 """
 import argparse
 import json
+import random
 import subprocess
 import tempfile
 import urllib.request
@@ -266,13 +267,16 @@ class Story:
         for i in range(RECAP * FRAMES_PER_BEAT):
             yield Image.blend(last, recap, (i + 1) / 8) if i < 7 else recap
 
-    def reel(self, path):
+    def score(self):
+        """Length in beats, where the music stops before the big reveal, and where the chimes go."""
         others = len(self.cards) - 1
         drop = HOOK + CARD * others
-        reveals = [HOOK + CARD * i + 1 for i in range(others)]
+        return drop + TOP_CARD + RECAP, drop, [HOOK + CARD * i + 1 for i in range(others)]
+
+    def reel(self, path):
         with tempfile.TemporaryDirectory() as folder:
             sound = Path(folder) / "music.wav"
-            music.track(sound, drop + TOP_CARD + RECAP, drop, reveals)
+            music.track(sound, *self.score())
             process = subprocess.Popen(
                 ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920",
                  "-r", str(FPS), "-i", "-", "-i", str(sound), "-c:v", "libx264", "-threads", "3", "-crf", "20",
@@ -297,6 +301,82 @@ class Story:
         return "\n".join(lines) + f"{tag}#PokemonTCG #PokemonCards #MegaEvolution #ChaseCards #PokemonCanada\n"
 
 
+class Guess(Story):
+    """One card, three prices, a countdown, then the answer."""
+    COUNT_FROM, ANSWER, END = 4, 16, 24  # beats
+
+    def __init__(self, data, card):
+        super().__init__(data, f"guess-{card['id']}", "What's it worth?", "Guess the price", [card])
+        # Seeded, so the video, the image and the caption always show the same choices.
+        chance = random.Random(f"{card['id']} {self.day}")
+        value = card["usd"] * self.rate
+        low, lower = chance.uniform(0.60, 0.72), chance.uniform(0.34, 0.46)
+        high, higher = chance.uniform(1.38, 1.60), chance.uniform(1.95, 2.40)
+        factors = sorted([1, *chance.choice([(lower, low), (low, high), (high, higher)])])
+        self.answer = factors.index(1)
+        self.choices = [f"${value * factor:,.0f} CAD" for factor in factors]
+
+    def frame(self, seconds):
+        card = self.cards[0]
+        beat = seconds / music.BEAT
+        answered = beat >= self.ANSWER
+        image = Image.new("RGB", (1080, 1920), BG)
+        draw = ImageDraw.Draw(image)
+        write(draw, (540, 226), self.kicker.upper(), 34, GREEN, anchor="ma")
+        write(draw, (540, 266), "The answer is…" if answered else self.title, 72, width=940, anchor="ma")
+
+        since = seconds - self.ANSWER * music.BEAT
+        pop = max(0, 1 - since / 0.27) ** 2 * 36 if answered else 0
+        width = 424 + 2 * round((min(seconds, 8) * 3 + pop) / 2)
+        place(image, card, ((1080 - width) // 2, 690 - round(width * 88 / 63) // 2), width)
+
+        write(draw, (540, 1016), card["name"], 50, width=900, anchor="ma")
+        write(draw, (540, 1078), f"{card['set']} · {card['rarity']} · {card['number']}", 28, MUTED, False, 900, "ma")
+        for i, choice in enumerate(self.choices):
+            y = 1130 + i * 116
+            right = answered and i == self.answer
+            # Each choice lights up in turn at the start.
+            lit = not answered and i + 1 <= beat < i + 1.7
+            draw.rounded_rectangle((150, y, 930, y + 100), 24, fill=GREEN if right else PANEL,
+                                   outline=GREEN if lit else None, width=5)
+            color = BG if right else LINE if answered else TEXT
+            write(draw, (196, y + 50), "ABC"[i], 48, color if answered else GREEN, anchor="lm")
+            write(draw, (560, y + 50), choice, 54, color, anchor="mm")
+
+        if answered:
+            write(draw, (540, 1486), f"Did you get it? Follow {HANDLE}", 34, width=900, anchor="ma")
+            write(draw, (540, 1534), self.source, 23, MUTED, False, 900, "ma")
+        else:
+            write(draw, (540, 1488), "Comment A, B or C", 40, width=900, anchor="ma")
+            left = min(5, (self.ANSWER - 2 - beat) * music.BEAT)
+            if beat >= self.COUNT_FROM and left > 0:
+                draw.ellipse((796, 400, 936, 540), fill=PANEL)
+                draw.arc((796, 400, 936, 540), -90, -90 + 360 * left / 5, fill=GREEN, width=12)
+                write(draw, (866, 470), str(int(-(-left // 1))), 64, anchor="mm")
+        return image
+
+    def reel_frames(self):
+        for i in range(self.END * FRAMES_PER_BEAT):
+            yield self.frame(i / FPS)
+
+    def score(self):
+        return self.END, self.ANSWER - 2, [1, 2, 3]
+
+    def post(self):
+        return self.frame(0).crop((0, 208, 1080, 1558))
+
+    def caption(self):
+        card = self.cards[0]
+        lines = [f"Guess the price: {card['name']} ({self.day})", ""]
+        lines += [f"{letter}) {choice}" for letter, choice in zip("ABC", self.choices)]
+        lines += ["", "Comment A, B or C before the answer comes up.",
+                  f"Follow {HANDLE} for weekly prices.", "",
+                  f"{card['set']}, {card['rarity']}, {card['number']}. TCGplayer market price for an ungraded card, "
+                  f"converted at 1 USD = {self.rate:.4f} CAD. Not financial advice.", "",
+                  "#PokemonTCG #PokemonCards #MegaEvolution #GuessThePrice #PokemonCanada"]
+        return "\n".join(lines) + "\n"
+
+
 def stories(data):
     found = {}
     for item in data["sets"]:
@@ -309,6 +389,8 @@ def stories(data):
     everything = sorted(({**card, "set": item["name"]} for item in data["sets"] for card in item["cards"]),
                         key=lambda card: -card["usd"])
     found["mega-era"] = Story(data, "mega-era", "Mega era", "Top 5 most expensive", everything[:5])
+    for card in everything:
+        found[f"guess-{card['id']}"] = Guess(data, card)
     if movers:
         found["movers"] = Story(data, "movers", "Biggest movers", "Mega era · this week", movers[:5])
     return found
@@ -331,10 +413,11 @@ def main():
     parser.add_argument("--no-reel", action="store_true", help="skip the videos")
     options = parser.parse_args()
     available = stories(json.loads((ROOT / "data.json").read_text()))
+    everything = [name for name in available if not name.startswith("guess-")]
     unknown = set(options.names) - set(available)
     if unknown:
-        parser.error(f"no cards for {', '.join(sorted(unknown))}; choose from {', '.join(available)}")
-    jobs = [(available[name], not options.no_reel) for name in options.names or available]
+        parser.error(f"no cards for {', '.join(sorted(unknown))}; choose from {', '.join(everything)}, guess-<card id>")
+    jobs = [(available[name], not options.no_reel) for name in options.names or everything]
     with ProcessPoolExecutor(max_workers=3) as pool:
         for folder in pool.map(build, jobs):
             print(folder)

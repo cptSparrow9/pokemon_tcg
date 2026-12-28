@@ -25,8 +25,10 @@ ROOT = Path(__file__).parent
 POSTED_FILE = ROOT / "posted.json"
 API = "https://graph.facebook.com/v27.0"
 
-# Wednesday and Friday Reels start in this order; after that, whichever ran longest ago goes next.
+# Friday Reels start in this order; after that, whichever ran longest ago goes next.
 REEL_ORDER = ["mega-era", "30th-celebration", "ascended-heroes", "phantasmal-flames"]
+FIRST_GUESS = 662184  # Mega Charizard X ex: famous, and not in the first Mega era Reel
+GUESS_MIN_USD = 40
 MAX_PRICE_AGE_DAYS = 2
 MAX_WEEKLY_CHANGE = 40  # percent; a bigger move is held for a person to look at
 
@@ -83,6 +85,21 @@ def next_reel(data, posted):
     return min(names, key=turn)
 
 
+def next_guess(data, posted):
+    """The card asked about longest ago, from the set used longest ago, dearest first."""
+    cards = [(card, item["slug"]) for item in data["sets"] for card in item["cards"] if card["usd"] >= GUESS_MIN_USD]
+    asked = {entry["name"]: entry["date"] for entry in posted if entry["name"].startswith("guess-")}
+    set_asked = {}
+    for card, slug in cards:
+        set_asked[slug] = max(set_asked.get(slug, ""), asked.get(f"guess-{card['id']}", ""))
+
+    def turn(entry):
+        card, slug = entry
+        return (asked.get(f"guess-{card['id']}", ""), card["id"] != FIRST_GUESS, set_asked[slug], -card["usd"])
+
+    return f"guess-{min(cards, key=turn)[0]['id']}"
+
+
 def plan(data, posted, today, name="auto", force=False):
     """Return (name, kind, hold). name is None when nothing is due; hold is why a person should check it."""
     manual = name != "auto"
@@ -92,16 +109,21 @@ def plan(data, posted, today, name="auto", force=False):
     if not manual:
         if today.weekday() == 0:
             name = "movers"
-        elif today.weekday() in (2, 4) or force:
+        elif today.weekday() == 2:
+            name = next_guess(data, posted)
+        elif today.weekday() == 4 or force:
             name = next_reel(data, posted)
         else:
             return None, None, None
+    elif name == "guess":
+        name = next_guess(data, posted)
 
     hold = None
     age = (today - datetime.fromisoformat(data["pricesUpdated"][:10]).date()).days
     if age > MAX_PRICE_AGE_DAYS:
         hold = f"prices are {age} days old"
     cards = [card for item in data["sets"] if name in (item["slug"], "movers", "mega-era") for card in item["cards"]]
+    cards += [card for item in data["sets"] for card in item["cards"] if name == f"guess-{card['id']}"]
     for card in cards:
         if card["week"] and abs(card["week"]["percent"]) > MAX_WEEKLY_CHANGE:
             hold = f"{card['name']} {card['number']} moved {card['week']['percent']:+.1f}% in a week"

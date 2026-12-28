@@ -12,9 +12,11 @@ MONDAY = date(2026, 12, 28)
 
 def data(updated="2026-12-28", percent=1.0, empty=()):
     slugs = ["mega-evolution", "ascended-heroes", "delta-reign", "flowing-fists"]
-    card = {"name": "Mew", "number": "1/1", "week": {"percent": percent}}
+    def card(i):
+        return {"id": i, "name": "Mew", "number": "1/1", "usd": 100 + i, "week": {"percent": percent}}
+
     return {"pricesUpdated": updated + "T20:00:00+0000",
-            "sets": [{"slug": s, "cards": [] if s in empty else [card]} for s in slugs]}
+            "sets": [{"slug": s, "cards": [] if s in empty else [card(i)]} for i, s in enumerate(slugs)]}
 
 
 class Plan(unittest.TestCase):
@@ -28,9 +30,9 @@ class Plan(unittest.TestCase):
                 seen.append((day.strftime("%a"), name, kind))
                 posted.append({"date": day.isoformat(), "name": name, "kind": kind})
         self.assertEqual(seen, [
-            ("Mon", "movers", "reel"), ("Wed", "mega-era", "reel"), ("Fri", "ascended-heroes", "reel"),
-            ("Mon", "movers", "reel"), ("Wed", "mega-evolution", "reel"), ("Fri", "delta-reign", "reel"),
-            ("Mon", "movers", "reel"), ("Wed", "mega-era", "reel"), ("Fri", "ascended-heroes", "reel")])
+            ("Mon", "movers", "reel"), ("Wed", "guess-2", "reel"), ("Fri", "mega-era", "reel"),
+            ("Mon", "movers", "reel"), ("Wed", "guess-1", "reel"), ("Fri", "ascended-heroes", "reel"),
+            ("Mon", "movers", "reel"), ("Wed", "guess-0", "reel"), ("Fri", "mega-evolution", "reel")])
 
     def test_once_a_day(self):
         posted = [{"date": MONDAY.isoformat(), "name": "movers", "kind": "image"}]
@@ -44,6 +46,7 @@ class Plan(unittest.TestCase):
     def test_holds(self):
         self.assertIn("days old", autopost.plan(data("2026-12-20"), [], MONDAY)[2])
         self.assertIn("+55.0%", autopost.plan(data(percent=55.0), [], MONDAY)[2])
+        self.assertIn("+55.0%", autopost.plan(data(percent=55.0), [], MONDAY, "guess")[2])
 
 
 class Publish(unittest.TestCase):
