@@ -31,7 +31,7 @@ function cardMarkup(card, rank) {
 }
 
 const boxMarkup = (box) => box
-  ? `<p class="box">Elite Trainer Box: <a href="${escape(box.url)}" target="_blank" rel="noopener">${money(box.usd)}</a></p>` : "";
+  ? `<p class="box">Elite Trainer Box: <a href="${escape(box.url)}" target="_blank" rel="noopener">${money(box.usd)}</a> ${box.week ? weekMarkup(box) : ""}</p>` : "";
 
 function render() {
   const { sets, fx, pricesUpdated, priceSource } = state.data;

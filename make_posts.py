@@ -284,7 +284,9 @@ class Story:
             draw.rounded_rectangle((90, y, 990, y + step - 12), 22, fill=PANEL)
             if len(self.cards) > 5:
                 place(recap, card, (106, middle), 86, middle=True)
-                write(draw, (214, middle), f"#{rank} {card['name']}", 36, width=460, anchor="lm")
+                write(draw, (214, middle - 15 if card["week"] else middle), f"#{rank} {card['name']}", 36,
+                      width=460, anchor="lm")
+                write_change(draw, (214, middle + 8), card, 24, 460)
                 write(draw, (964, middle - 15), self.cad(card), 40, width=280, anchor="rm")
                 note = " · ".join(filter(None, [self.usd(card), card["number"]]))
                 write(draw, (964, middle + 23), note, 24, MUTED, False, anchor="rm")
@@ -297,7 +299,13 @@ class Story:
             write(draw, (964, y + 97), self.usd(card), 28, MUTED, False, anchor="ra")
         y = 1350
         if self.box:
-            write(draw, (540, y), f"Elite Trainer Box: {self.cad(self.box)}", 38, width=900, anchor="ma")
+            line = f"Elite Trainer Box: {self.cad(self.box)}"
+            if self.box["week"]:
+                # Leave room on the right for the change.
+                write(draw, (90, y), line, 34, width=590)
+                write_change(draw, (700, y + 3), self.box, 28, 290)
+            else:
+                write(draw, (540, y), line, 38, width=900, anchor="ma")
             y += 58
         write(draw, (540, y), self.question, 44, GREEN, width=900, anchor="ma")
         write(draw, (540, y + 60), f"Follow {HANDLE} for weekly prices", 32, width=900, anchor="ma")
@@ -334,7 +342,8 @@ class Story:
             detail = f" [{detail}]" if detail else ""
             lines.append(f"{rank}. {card['name']}{detail}: {self.cad(card)} / {self.usd(card)}{week}")
         if self.box:
-            lines += ["", f"Elite Trainer Box: {self.cad(self.box)} / {self.usd(self.box)}"]
+            week = f" ({self.box['week']['percent'] + 0:+.1f}% this week)" if self.box["week"] else ""
+            lines += ["", f"Elite Trainer Box: {self.cad(self.box)} / {self.usd(self.box)}{week}"]
         lines += ["", f"{self.question} Follow {HANDLE} for weekly prices.", "",
                   f"{self.basis}, converted at 1 USD = {self.rate:.4f} CAD. "
                   "Not financial advice.", ""]
@@ -390,7 +399,10 @@ class Guess(Story):
         place(image, card, ((1080 - width) // 2, 690 - round(width * 88 / 63) // 2), width)
 
         write(draw, (540, 1016), card["name"], 50, width=900, anchor="ma")
-        write(draw, (540, 1078), f"{card['set']} · {card['rarity']} · {card['number']}", 28, MUTED, False, 900, "ma")
+        if answered and card["week"]:
+            write_change(draw, (540, 1076), card, 32, center=True)
+        else:
+            write(draw, (540, 1078), full(card), 28, MUTED, False, 900, "ma")
         for i, choice in enumerate(self.choices):
             y = 1130 + i * 116
             right = answered and i == self.answer
