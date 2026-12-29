@@ -20,6 +20,11 @@ def data(updated="2026-12-28", percent=1.0, empty=()):
 
 
 class Plan(unittest.TestCase):
+    def setUp(self):
+        patcher = mock.patch.object(autopost, "EXTRAS", {})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_three_weeks(self):
         posted, seen = [], []
         for offset in range(21):
@@ -54,6 +59,18 @@ class Plan(unittest.TestCase):
         posted.pop()
         posted[0]["status"] = "draft"
         self.assertEqual(autopost.plan(data("2027-01-01"), posted, friday)[0], "etb")
+
+    def test_extra_reel_posts_once(self):
+        def due(day, posted=()):
+            return autopost.plan(data(day.isoformat()), list(posted), day)[0]
+
+        with mock.patch.object(autopost, "EXTRAS", {"versus-ascended-heroes": "2027-01-02"}):
+            self.assertIsNone(due(date(2026, 12, 31)))
+            self.assertEqual(due(date(2027, 1, 2)), "versus-ascended-heroes")
+            self.assertEqual(due(date(2027, 1, 3)), "versus-ascended-heroes")  # Saturday was missed
+            self.assertEqual(due(date(2027, 1, 4)), "movers")
+            done = [{"date": "2027-01-02", "name": "versus-ascended-heroes", "kind": "reel", "status": "publish"}]
+            self.assertIsNone(due(date(2027, 1, 3), done))
 
     def test_new_set_goes_next(self):
         posted = [{"date": f"2026-12-0{i}", "name": n, "kind": "reel"}

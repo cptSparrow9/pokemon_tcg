@@ -30,6 +30,8 @@ REEL_ORDER = ["mega-era", "30th-celebration", "ascended-heroes", "phantasmal-fla
 FIRST_GUESS = 662184  # Mega Charizard X ex: famous, and not in the first Mega era Reel
 GUESS_MIN_USD = 40
 POSTING_HOURS = range(16, 23)  # Toronto time; GitHub can start a scheduled run hours late
+# One-time Reels: posted on this date, or on the next day with nothing else due if that run is missed.
+EXTRAS = {"versus-ascended-heroes": "2027-01-02"}
 BOX_REELS = {"etb": "box", "etb-center": "centerBox"}  # they take turns; the values are keys in data.json
 BOX_GAP_DAYS = 14  # skip the monthly box Reel if one went out this recently
 MAX_PRICE_AGE_DAYS = 2
@@ -103,6 +105,11 @@ def next_guess(data, posted):
     return f"guess-{min(cards, key=turn)[0]['id']}"
 
 
+def next_extra(posted, today):
+    done = {entry["name"] for entry in posted}
+    return next((name for name, day in EXTRAS.items() if day <= today.isoformat() and name not in done), None)
+
+
 def next_boxes(posted):
     """The box ranking that was published longest ago."""
     return min(BOX_REELS, key=lambda name: max(
@@ -134,7 +141,9 @@ def plan(data, posted, today, name="auto", force=False, hour=None):
         elif today.weekday() == 4 or force:
             name = next_reel(data, posted)
         else:
-            return None, None, None
+            name = next_extra(posted, today)
+            if not name:
+                return None, None, None
     elif name == "guess":
         name = next_guess(data, posted)
 
@@ -147,6 +156,9 @@ def plan(data, posted, today, name="auto", force=False, hour=None):
     if name in BOX_REELS:
         cards = [item[BOX_REELS[name]] for item in data["sets"]
                  if item["released"] and item.get(BOX_REELS[name])]
+    if name.startswith("versus-"):
+        cards = [item[key] for item in data["sets"] if name == f"versus-{item['slug']}"
+                 for key in BOX_REELS.values() if item.get(key)]
     for card in cards:
         if card["week"] and abs(card["week"]["percent"]) > MAX_WEEKLY_CHANGE:
             hold = f"{card['name']} {card.get('number', '')} moved {card['week']['percent']:+.1f}% in a week"

@@ -461,6 +461,76 @@ class Guess(Story):
         return "\n".join(lines) + "\n"
 
 
+class Versus(Story):
+    """One set's standard Elite Trainer Box against its Pokémon Center one, a row at a time."""
+    # Packs and promo cards in (standard, Pokémon Center). Only add a set after checking its contents.
+    CONTENTS = {"ascended-heroes": ((9, 1), (11, 2))}
+    ROWS, END = (4, 8, 14), 28  # beats
+
+    def __init__(self, data, item):
+        self.boxes = [{**item[key], "box": True} for key in ("box", "centerBox")]
+        self.contents = self.CONTENTS[item["slug"]]
+        super().__init__(data, f"versus-{item['slug']}", item["name"], "Standard vs Pokémon Center", self.boxes)
+        self.extra = f"${(self.boxes[1]['usd'] - self.boxes[0]['usd']) * self.rate:,.0f}"
+        self.per_pack = [f"${box['usd'] * self.rate / packs:,.0f}" for box, (packs, _) in zip(self.boxes, self.contents)]
+
+    def frame(self, seconds):
+        beat = seconds / music.BEAT
+        image = Image.new("RGB", (1080, 1920), BG)
+        draw = ImageDraw.Draw(image)
+        write(draw, (540, 226), f"{self.title} Elite Trainer Box".upper(), 34, GREEN, width=940, anchor="ma")
+        write(draw, (540, 270), f"Same set. {self.extra} more?", 76, width=960, anchor="ma")
+        for box, label, x, color in zip(self.boxes, ("Standard", "Pokémon Center"), (305, 775), (TEXT, GREEN)):
+            width = 416 + 2 * round(min(seconds, 14) * 0.9)
+            place(image, box, (x - width // 2, 600), width, middle=True)
+            write(draw, (x, 826), label, 36, MUTED, width=440, anchor="ma")
+            write(draw, (x, 868), self.cad(box), 76, color, width=440, anchor="ma")
+            write(draw, (x, 964), self.usd(box), 30, MUTED, False, anchor="ma")
+        (packs, promos), (more_packs, more_promos) = self.contents
+        rows = [("Booster packs", packs, more_packs), ("Promo cards", promos, more_promos),
+                ("Price per pack", *self.per_pack)]
+        for i, ((label, left, right), start) in enumerate(zip(rows, self.ROWS)):
+            y, last = 1022 + i * 116, i == len(rows) - 1
+            shown = beat >= start
+            draw.rounded_rectangle((90, y, 990, y + 102), 22, fill=PANEL,
+                                   outline=GREEN if last and shown else None, width=4)
+            write(draw, (540, y + 51), label, 36, TEXT if shown else MUTED, anchor="mm")
+            # Each number lands a little large and settles.
+            size = 60 + round(max(0, 1 - (seconds - start * music.BEAT) / 0.25) * 24) if shown else 60
+            for x, value, color in ((215, left, TEXT), (865, right, GREEN)):
+                write(draw, (x, y + 51), str(value) if shown else "?", size, color if shown else MUTED, anchor="mm")
+        if beat >= self.ROWS[-1] + 4:
+            write(draw, (540, 1380), "Which one would you buy?", 48, GREEN, width=900, anchor="ma")
+            write(draw, (540, 1446), f"Comment below · Follow {HANDLE}", 32, width=900, anchor="ma")
+        else:
+            write(draw, (540, 1396), "What do you get for it?", 48, width=900, anchor="ma")
+        write(draw, (540, 1502), f"{self.source} · Per pack = box price ÷ packs", 22, MUTED, False, 940, "ma")
+        return image
+
+    def reel_frames(self):
+        for i in range(self.END * FRAMES_PER_BEAT):
+            yield self.frame(i / FPS)
+
+    def score(self):
+        return self.END, self.ROWS[-1] - 2, list(self.ROWS[:-1])
+
+    def post(self):
+        return self.frame(self.END * music.BEAT).crop((0, 208, 1080, 1558))
+
+    def caption(self):
+        lines = [f"{self.title}: standard or Pokémon Center Elite Trainer Box? ({self.day})", ""]
+        for name, box, (packs, promos), each in zip(("Standard", "Pokémon Center"), self.boxes, self.contents, self.per_pack):
+            lines.append(f"{name}: {self.cad(box)} / {self.usd(box)}. {packs} packs, "
+                         f"{promos} promo card{'s' if promos > 1 else ''}, about {each} CAD per pack")
+        lines += ["", f"That's {self.extra} CAD more. Which one would you buy, and would you open it or keep it sealed?",
+                  f"Follow {HANDLE} for weekly prices.", "",
+                  "TCGplayer market prices (resale, not store prices), converted at "
+                  f"1 USD = {self.rate:.4f} CAD. Price per pack is the box price divided by its packs. "
+                  "The box design is different too. Not financial advice.", "",
+                  f"#{''.join(self.title.split())} #PokemonTCG #EliteTrainerBox #PokemonCenter #PokemonCanada"]
+        return "\n".join(lines) + "\n"
+
+
 def stories(data):
     found = {}
     for item in data["sets"]:
@@ -478,6 +548,9 @@ def stories(data):
     for kind in (Boxes, CenterBoxes):
         if sum(1 for item in data["sets"] if item.get(kind.key)) > 1:
             found[kind.slug] = kind(data)
+    for item in data["sets"]:
+        if item["slug"] in Versus.CONTENTS and item.get("box") and item.get("centerBox"):
+            found[f"versus-{item['slug']}"] = Versus(data, item)
     if movers:
         found["movers"] = Story(data, "movers", "Biggest movers", "Mega era · this week", movers[:5])
     return found
