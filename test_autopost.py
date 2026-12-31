@@ -119,6 +119,13 @@ class Publish(unittest.TestCase):
         result, posts = self.run_publish("image", [{"id": "old", "caption": "Hello", "media_product_type": "FEED"}])
         self.assertEqual((result, posts), ("old", []))
 
+    def test_slow_status_check_is_retried(self):
+        answers = [{"data": [{"id": "9", "username": "x"}]}, {"id": "c1"}, TimeoutError("timed out"),
+                   {"status_code": "FINISHED"}, {"id": "m1"}]
+        with mock.patch.object(autopost, "call", side_effect=answers), \
+                mock.patch.object(autopost, "reachable", lambda *a: True), mock.patch("time.sleep"):
+            self.assertEqual(autopost.publish("story", "https://x/y", ""), "m1")
+
     def test_processing_error(self):
         with self.assertRaises(autopost.InstagramError):
             self.run_publish("image", status="ERROR")

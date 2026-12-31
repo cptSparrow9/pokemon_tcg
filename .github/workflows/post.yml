@@ -3,7 +3,7 @@ name: Prices and posts
 on:
   schedule:
     # TCGCSV refreshes around 20:00 UTC. GitHub often starts runs late or drops them, so try
-    # every hour of the evening: autopost.py posts once a day, and only 4-11 pm Toronto time.
+    # every hour of the evening, as a backup to the cron-job.org timer: autopost.py posts once a day, and only 4-11 pm Toronto time.
     - cron: "25 21-23 * * *"
     - cron: "25 0-2 * * *"
   workflow_dispatch:
@@ -19,9 +19,9 @@ on:
         options: [auto, image, reel]
         default: auto
       mode:
-        description: "draft = send it to me for review, publish = post to Instagram now"
+        description: "draft = send it to me for review, publish = post to Instagram now, scheduled = follow the schedule (used by the cron-job.org timer)"
         type: choice
-        options: [draft, publish]
+        options: [draft, publish, scheduled]
         default: draft
 
 permissions:
@@ -65,7 +65,7 @@ jobs:
           KIND: ${{ inputs.kind || 'auto' }}
           INPUT_MODE: ${{ inputs.mode }}
           DRAFT_MODE: ${{ vars.DRAFT_MODE }}
-          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' && inputs.mode != 'scheduled' }}
         run: |
           args=(--name "$NAME")
           if [ "$MANUAL" = "true" ]; then args+=(--force); fi

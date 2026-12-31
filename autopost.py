@@ -199,7 +199,11 @@ def publish(kind, url, caption):
     container = call("POST", f"{user}/media", **media)["id"]
 
     def finished():
-        status = call("GET", container, fields="status_code").get("status_code")
+        try:
+            status = call("GET", container, fields="status_code").get("status_code")
+        except OSError as error:  # a timeout or dropped connection: just ask again
+            print(f"No answer from Instagram ({error}); checking again")
+            return False
         if status in ("ERROR", "EXPIRED"):
             raise InstagramError(f"Instagram could not process the {kind} ({status})")
         return status == "FINISHED"
