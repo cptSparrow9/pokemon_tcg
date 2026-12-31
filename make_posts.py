@@ -531,6 +531,93 @@ class Versus(Story):
         return "\n".join(lines) + "\n"
 
 
+class Upcoming(Story):
+    """The next set: its dates and pre-order prices. No day count, as Reels are watched for days."""
+    # First day of prerelease events. Only add a set after checking both dates on pokemon.com.
+    PRERELEASE = {"flowing-fists": "2027-01-23"}
+    NAME, EVENTS, RELEASE, PRICES, ASK, END = 4, 6, 9, 14, 18, 28  # beats
+
+    def __init__(self, data, item):
+        self.boxes = [{**item[key], "box": True} for key in ("box", "centerBox")]
+        super().__init__(data, f"upcoming-{item['slug']}", item["name"], "Next Pokémon set", self.boxes)
+        self.events, self.release = (datetime.strptime(day, "%Y-%m-%d")
+                                     for day in (self.PRERELEASE[item["slug"]], item["release"]))
+
+    @lru_cache(None)
+    def hidden(self):
+        image = Image.new("RGB", (1080, 1920), BG)
+        place(image, self.boxes[0], (90, 392), 900)
+        image = Image.blend(image.filter(ImageFilter.GaussianBlur(38)), Image.new("RGB", (1080, 1920), BG), 0.35)
+        draw = ImageDraw.Draw(image)
+        write(draw, (540, 600), "The next Pokémon set drops", 60, width=940, anchor="ma")
+        write(draw, (540, 690), f"{self.release:%b} {self.release.day}".upper(), 210, GREEN, width=960, anchor="ma")
+        write(draw, (540, 950), "Do you know which one?", 56, width=940, anchor="ma")
+        return image
+
+    def frame(self, seconds):
+        beat = seconds / music.BEAT
+        if beat < self.NAME:
+            margin = round(seconds * FPS * 0.5)
+            return self.hidden().resize((1080, 1920), Image.Resampling.BILINEAR,
+                                        (margin, margin * 16 / 9, 1080 - margin, 1920 - margin * 16 / 9))
+        image = Image.new("RGB", (1080, 1920), BG)
+        draw = ImageDraw.Draw(image)
+        write(draw, (540, 226), self.kicker.upper(), 34, GREEN, anchor="ma")
+        write(draw, (540, 266), self.title, 84, width=940, anchor="ma")
+
+        def settle(start):
+            return max(0, 1 - (seconds - start * music.BEAT) / 0.25)
+
+        rows = [("Early events", f"From {self.events:%b} {self.events.day}", self.EVENTS),
+                ("Release day", f"{self.release:%a}, {self.release:%b} {self.release.day}", self.RELEASE)]
+        for i, (label, value, start) in enumerate(rows):
+            y, shown = 392 + i * 116, beat >= start
+            draw.rounded_rectangle((90, y, 990, y + 102), 22, fill=PANEL)
+            write(draw, (130, y + 51), label, 38, TEXT if shown else MUTED, anchor="lm")
+            write(draw, (950, y + 51), value if shown else "?", 50 + round(settle(start) * 16) if shown else 50,
+                  GREEN if shown else MUTED, anchor="rm")
+        priced = beat >= self.PRICES
+        for box, label, x in zip(self.boxes, ("Elite Trainer Box", "Pokémon Center ETB"), (305, 775)):
+            pop = settle(self.NAME) * 50
+            width = 416 + 2 * round(((seconds - self.NAME * music.BEAT) * 1.8 + pop) / 2)
+            place(image, box, (x - width // 2, 856), width, middle=True)
+            write(draw, (x, 1082), label, 36, MUTED, width=440, anchor="ma")
+            # The label and price sit on fixed lines while the pictures grow above them.
+            size = 76 + round(settle(self.PRICES) * 14) if priced else 76
+            write(draw, (x, 1170), self.cad(box) if priced else "$ ? ? ?", size, TEXT if priced else MUTED,
+                  width=450, anchor="mm")
+            if priced:
+                write(draw, (x, 1222), f"{self.usd(box)} · Pre-order", 30, MUTED, False, anchor="ma")
+        if beat >= self.ASK:
+            write(draw, (540, 1316), "Pre-order now or wait?", 56, GREEN, width=900, anchor="ma")
+            write(draw, (540, 1396), f"Comment below · Follow {HANDLE}", 32, width=900, anchor="ma")
+        write(draw, (540, 1470), self.source, 24, MUTED, False, 900, "ma")
+        return image
+
+    def reel_frames(self):
+        for i in range(self.END * FRAMES_PER_BEAT):
+            yield self.frame(i / FPS)
+
+    def score(self):
+        return self.END, self.PRICES - 2, [self.EVENTS, self.RELEASE]
+
+    def post(self):
+        return self.frame(self.END * music.BEAT).crop((0, 208, 1080, 1558))
+
+    def caption(self):
+        standard, center = self.boxes
+        lines = [f"{self.title} is the next Pokémon TCG set. It comes out {self.release:%A}, {self.release:%B} "
+                 f"{self.release.day}, with early events from {self.events:%B} {self.events.day}.", "",
+                 f"Pre-order prices on {self.day}:",
+                 f"Elite Trainer Box: {self.cad(standard)} / {self.usd(standard)}",
+                 f"Pokémon Center Elite Trainer Box: {self.cad(center)} / {self.usd(center)}", "",
+                 f"Are you pre-ordering or waiting? Follow {HANDLE} for weekly prices.", "",
+                 f"TCGplayer market prices (resale, not store prices), converted at 1 USD = {self.rate:.4f} CAD. "
+                 "Pre-order prices can still move a lot before release. Not financial advice.", "",
+                 f"#{''.join(self.title.split())} #PokemonTCG #EliteTrainerBox #MegaEvolution #PokemonCanada"]
+        return "\n".join(lines) + "\n"
+
+
 def stories(data):
     found = {}
     for item in data["sets"]:
@@ -551,6 +638,8 @@ def stories(data):
     for item in data["sets"]:
         if item["slug"] in Versus.CONTENTS and item.get("box") and item.get("centerBox"):
             found[f"versus-{item['slug']}"] = Versus(data, item)
+        if item["slug"] in Upcoming.PRERELEASE and not item["released"] and item.get("box") and item.get("centerBox"):
+            found[f"upcoming-{item['slug']}"] = Upcoming(data, item)
     if movers:
         found["movers"] = Story(data, "movers", "Biggest movers", "Mega era · this week", movers[:5])
     return found

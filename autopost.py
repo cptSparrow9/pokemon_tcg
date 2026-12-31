@@ -31,7 +31,7 @@ FIRST_GUESS = 662184  # Mega Charizard X ex: famous, and not in the first Mega e
 GUESS_MIN_USD = 40
 POSTING_HOURS = range(16, 23)  # Toronto time; GitHub can start a scheduled run hours late
 # One-time Reels: posted on this date, or on the next day with nothing else due if that run is missed.
-EXTRAS = {"versus-ascended-heroes": "2027-01-02"}
+EXTRAS = {"versus-ascended-heroes": "2027-01-02", "upcoming-flowing-fists": "2027-01-09"}
 BOX_REELS = {"etb": "box", "etb-center": "centerBox"}  # they take turns; the values are keys in data.json
 BOX_GAP_DAYS = 14  # skip the monthly box Reel if one went out this recently
 MAX_PRICE_AGE_DAYS = 2
