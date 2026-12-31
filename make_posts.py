@@ -31,7 +31,7 @@ TEXT, MUTED, GREEN, RED = "#f7f7f2", "#aeb3c4", "#7ef29a", "#ff7d8a"
 FPS = 30
 FRAMES_PER_BEAT = round(FPS * music.BEAT)
 HOOK, CARD, TOP_CARD, RECAP = 4, 4, 8, 8  # section lengths of a Reel, in beats
-HANDLE = "@tcgpokemonindex"
+HANDLE = "@tcgcardindex"
 MOVERS_MIN_USD = 20  # cheap cards swing by large percentages on small changes
 RARITY = {"Special Illustration Rare": "SIR", "Mega Hyper Rare": "Mega Hyper", "Illustration Rare": "IR",
           "Classic Collection": "Classic", "RGB Rare": "RGB"}
