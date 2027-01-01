@@ -1,5 +1,5 @@
 {
- "pricesUpdated": "2026-12-31T20:06:16+0000",
+ "pricesUpdated": "2027-01-01T20:05:48+0000",
  "priceSource": "TCGplayer market price via TCGCSV",
  "fx": {
   "usdToCad": 1.4434,
@@ -93,6 +93,10 @@
       [
        "2026-12-31",
        163.2
+      ],
+      [
+       "2027-01-01",
+       163.2
       ]
      ]
     },
@@ -103,10 +107,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/654518_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/654518/pokemon-me01-mega-evolution-mega-lucario-ex-179-132",
-     "usd": 150.27,
+     "usd": 142.62,
      "week": {
-      "usd": 1.31,
-      "percent": 0.9
+      "usd": -6.34,
+      "percent": -4.3
      },
      "history": [
       [
@@ -176,6 +180,10 @@
       [
        "2026-12-31",
        150.27
+      ],
+      [
+       "2027-01-01",
+       142.62
       ]
      ]
     },
@@ -186,10 +194,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/654517_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/654517/pokemon-me01-mega-evolution-mega-gardevoir-ex-178-132",
-     "usd": 138.28,
+     "usd": 135.38,
      "week": {
-      "usd": -1.34,
-      "percent": -1.0
+      "usd": -4.24,
+      "percent": -3.0
      },
      "history": [
       [
@@ -259,6 +267,10 @@
       [
        "2026-12-31",
        138.28
+      ],
+      [
+       "2027-01-01",
+       135.38
       ]
      ]
     },
@@ -269,9 +281,9 @@
      "rarity": "Mega Hyper Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/654526_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/654526/pokemon-me01-mega-evolution-mega-gardevoir-ex-187-132",
-     "usd": 131.86,
+     "usd": 131.94,
      "week": {
-      "usd": -2.57,
+      "usd": -2.49,
       "percent": -1.9
      },
      "history": [
@@ -342,6 +354,10 @@
       [
        "2026-12-31",
        131.86
+      ],
+      [
+       "2027-01-01",
+       131.94
       ]
      ]
     },
@@ -352,10 +368,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/654516_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/654516/pokemon-me01-mega-evolution-mega-venusaur-ex-177-132",
-     "usd": 105.64,
+     "usd": 106.24,
      "week": {
-      "usd": 1.13,
-      "percent": 1.1
+      "usd": 1.73,
+      "percent": 1.7
      },
      "history": [
       [
@@ -425,29 +441,40 @@
       [
        "2026-12-31",
        105.64
+      ],
+      [
+       "2027-01-01",
+       106.24
       ]
      ]
     }
    ],
    "box": {
-    "id": 648394,
-    "name": "Mega Evolution Elite Trainer Box [Mega Lucario]",
-    "url": "https://www.tcgplayer.com/product/648394/pokemon-me01-mega-evolution-mega-evolution-elite-trainer-box-mega-lucario",
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/648394_in_1000x1000.jpg",
-    "usd": 114.37,
-    "week": null,
+    "id": 644279,
+    "name": "Mega Evolution Elite Trainer Box [Mega Gardevoir]",
+    "url": "https://www.tcgplayer.com/product/644279/pokemon-me01-mega-evolution-mega-evolution-elite-trainer-box-mega-gardevoir",
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/644279_in_1000x1000.jpg",
+    "usd": 115.76,
+    "week": {
+     "usd": 0.46,
+     "percent": 0.4
+    },
     "history": [
      [
-      "2026-12-29",
-      116.18
+      "2026-12-19",
+      121.44
      ],
      [
-      "2026-12-30",
-      114.86
+      "2026-12-27",
+      115.3
      ],
      [
-      "2026-12-31",
-      114.37
+      "2026-12-28",
+      113.47
+     ],
+     [
+      "2027-01-01",
+      115.76
      ]
     ]
    },
@@ -478,6 +505,10 @@
      [
       "2026-12-31",
       193.05
+     ],
+     [
+      "2027-01-01",
+      193.05
      ]
     ]
    }
@@ -495,10 +526,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/662184_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/662184/pokemon-me02-phantasmal-flames-mega-charizard-x-ex-125-094",
-     "usd": 510.44,
+     "usd": 508.57,
      "week": {
-      "usd": 5.07,
-      "percent": 1.0
+      "usd": 3.2,
+      "percent": 0.6
      },
      "history": [
       [
@@ -568,6 +599,10 @@
       [
        "2026-12-31",
        510.44
+      ],
+      [
+       "2027-01-01",
+       508.57
       ]
      ]
     },
@@ -578,10 +613,10 @@
      "rarity": "Mega Hyper Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/662185_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/662185/pokemon-me02-phantasmal-flames-mega-charizard-x-ex-130-094",
-     "usd": 174.69,
+     "usd": 173.65,
      "week": {
-      "usd": -3.02,
-      "percent": -1.7
+      "usd": -4.06,
+      "percent": -2.3
      },
      "history": [
       [
@@ -651,6 +686,10 @@
       [
        "2026-12-31",
        174.69
+      ],
+      [
+       "2027-01-01",
+       173.65
       ]
      ]
     },
@@ -661,10 +700,10 @@
      "rarity": "Ultra Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/662183_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/662183/pokemon-me02-phantasmal-flames-mega-charizard-x-ex-109-094",
-     "usd": 20.34,
+     "usd": 20.6,
      "week": {
-      "usd": 1.06,
-      "percent": 5.5
+      "usd": 1.32,
+      "percent": 6.8
      },
      "history": [
       [
@@ -734,6 +773,10 @@
       [
        "2026-12-31",
        20.34
+      ],
+      [
+       "2027-01-01",
+       20.6
       ]
      ]
     },
@@ -744,10 +787,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/662193_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/662193/pokemon-me02-phantasmal-flames-mega-sharpedo-ex-127-094",
-     "usd": 15.86,
+     "usd": 15.73,
      "week": {
-      "usd": 0.13,
-      "percent": 0.8
+      "usd": 0.0,
+      "percent": 0.0
      },
      "history": [
       [
@@ -817,6 +860,10 @@
       [
        "2026-12-31",
        15.86
+      ],
+      [
+       "2027-01-01",
+       15.73
       ]
      ]
     },
@@ -827,10 +874,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/662150_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/662150/pokemon-me02-phantasmal-flames-dawn-129-094",
-     "usd": 15.48,
+     "usd": 15.67,
      "week": {
-      "usd": 0.37,
-      "percent": 2.4
+      "usd": 0.56,
+      "percent": 3.7
      },
      "history": [
       [
@@ -900,6 +947,10 @@
       [
        "2026-12-31",
        15.48
+      ],
+      [
+       "2027-01-01",
+       15.67
       ]
      ]
     }
@@ -909,8 +960,11 @@
     "name": "Phantasmal Flames Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/654136/pokemon-me02-phantasmal-flames-phantasmal-flames-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/654136_in_1000x1000.jpg",
-    "usd": 167.29,
-    "week": null,
+    "usd": 166.11,
+    "week": {
+     "usd": 3.09,
+     "percent": 1.9
+    },
     "history": [
      [
       "2026-12-19",
@@ -935,6 +989,10 @@
      [
       "2026-12-31",
       167.29
+     ],
+     [
+      "2027-01-01",
+      166.11
      ]
     ]
    },
@@ -943,7 +1001,7 @@
     "name": "Phantasmal Flames Pokemon Center Elite Trainer Box (Exclusive)",
     "url": "https://www.tcgplayer.com/product/654135/pokemon-me02-phantasmal-flames-phantasmal-flames-pokemon-center-elite-trainer-box-exclusive",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/654135_in_1000x1000.jpg",
-    "usd": 222.01,
+    "usd": 224.17,
     "week": null,
     "history": [
      [
@@ -965,6 +1023,10 @@
      [
       "2026-12-31",
       222.01
+     ],
+     [
+      "2027-01-01",
+      224.17
      ]
     ]
    }
@@ -982,10 +1044,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/676096_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/676096/pokemon-me-ascended-heroes-mega-gengar-ex-284-217",
-     "usd": 636.86,
+     "usd": 639.74,
      "week": {
-      "usd": 11.35,
-      "percent": 1.8
+      "usd": 14.23,
+      "percent": 2.3
      },
      "history": [
       [
@@ -1055,6 +1117,10 @@
       [
        "2026-12-31",
        636.86
+      ],
+      [
+       "2027-01-01",
+       639.74
       ]
      ]
     },
@@ -1065,10 +1131,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/676088_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/676088/pokemon-me-ascended-heroes-pikachu-ex-276-217",
-     "usd": 558.94,
+     "usd": 559.9,
      "week": {
-      "usd": 14.0,
-      "percent": 2.6
+      "usd": 14.96,
+      "percent": 2.7
      },
      "history": [
       [
@@ -1138,6 +1204,10 @@
       [
        "2026-12-31",
        558.94
+      ],
+      [
+       "2027-01-01",
+       559.9
       ]
      ]
     },
@@ -1148,10 +1218,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/676102_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/676102/pokemon-me-ascended-heroes-mega-dragonite-ex-290-217",
-     "usd": 355.93,
+     "usd": 355.59,
      "week": {
-      "usd": 1.96,
-      "percent": 0.6
+      "usd": 1.62,
+      "percent": 0.5
      },
      "history": [
       [
@@ -1221,6 +1291,10 @@
       [
        "2026-12-31",
        355.93
+      ],
+      [
+       "2027-01-01",
+       355.59
       ]
      ]
     },
@@ -1304,6 +1378,10 @@
       [
        "2026-12-31",
        192.34
+      ],
+      [
+       "2027-01-01",
+       192.34
       ]
      ]
     },
@@ -1314,10 +1392,10 @@
      "rarity": "Mega Hyper Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/676106_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/676106/pokemon-me-ascended-heroes-mega-charizard-y-ex-294-217",
-     "usd": 191.69,
+     "usd": 190.75,
      "week": {
-      "usd": -1.24,
-      "percent": -0.6
+      "usd": -2.18,
+      "percent": -1.1
      },
      "history": [
       [
@@ -1387,6 +1465,10 @@
       [
        "2026-12-31",
        191.69
+      ],
+      [
+       "2027-01-01",
+       190.75
       ]
      ]
     }
@@ -1396,8 +1478,11 @@
     "name": "Ascended Heroes Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/668496/pokemon-me-ascended-heroes-ascended-heroes-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/668496_in_1000x1000.jpg",
-    "usd": 135.47,
-    "week": null,
+    "usd": 137.82,
+    "week": {
+     "usd": 4.09,
+     "percent": 3.1
+    },
     "history": [
      [
       "2026-12-19",
@@ -1422,6 +1507,10 @@
      [
       "2026-12-31",
       135.47
+     ],
+     [
+      "2027-01-01",
+      137.82
      ]
     ]
    },
@@ -1430,7 +1519,7 @@
     "name": "Ascended Heroes Pokemon Center Elite Trainer Box (Exclusive)",
     "url": "https://www.tcgplayer.com/product/668497/pokemon-me-ascended-heroes-ascended-heroes-pokemon-center-elite-trainer-box-exclusive",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/668497_in_1000x1000.jpg",
-    "usd": 349.28,
+    "usd": 343.04,
     "week": null,
     "history": [
      [
@@ -1452,6 +1541,10 @@
      [
       "2026-12-31",
       349.28
+     ],
+     [
+      "2027-01-01",
+      343.04
      ]
     ]
    }
@@ -1469,10 +1562,10 @@
      "rarity": "Mega Hyper Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/684339_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/684339/pokemon-me03-perfect-order-mega-zygarde-ex-124-088",
-     "usd": 83.57,
+     "usd": 84.04,
      "week": {
-      "usd": 1.42,
-      "percent": 1.7
+      "usd": 1.89,
+      "percent": 2.3
      },
      "history": [
       [
@@ -1542,6 +1635,10 @@
       [
        "2026-12-31",
        83.57
+      ],
+      [
+       "2027-01-01",
+       84.04
       ]
      ]
     },
@@ -1552,10 +1649,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/684342_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/684342/pokemon-me03-perfect-order-meowth-ex-121-088",
-     "usd": 76.77,
+     "usd": 77.4,
      "week": {
-      "usd": -0.25,
-      "percent": -0.3
+      "usd": 0.38,
+      "percent": 0.5
      },
      "history": [
       [
@@ -1625,6 +1722,10 @@
       [
        "2026-12-31",
        76.77
+      ],
+      [
+       "2027-01-01",
+       77.4
       ]
      ]
     },
@@ -1635,10 +1736,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/684338_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/684338/pokemon-me03-perfect-order-mega-zygarde-ex-120-088",
-     "usd": 38.38,
+     "usd": 38.8,
      "week": {
-      "usd": 1.09,
-      "percent": 2.9
+      "usd": 1.51,
+      "percent": 4.0
      },
      "history": [
       [
@@ -1708,6 +1809,10 @@
       [
        "2026-12-31",
        38.38
+      ],
+      [
+       "2027-01-01",
+       38.8
       ]
      ]
     },
@@ -1718,10 +1823,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/684385_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/684385/pokemon-me03-perfect-order-mega-clefable-ex-119-088",
-     "usd": 34.24,
+     "usd": 34.33,
      "week": {
-      "usd": 0.2,
-      "percent": 0.6
+      "usd": 0.29,
+      "percent": 0.9
      },
      "history": [
       [
@@ -1791,6 +1896,10 @@
       [
        "2026-12-31",
        34.24
+      ],
+      [
+       "2027-01-01",
+       34.33
       ]
      ]
     },
@@ -1801,10 +1910,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/684392_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/684392/pokemon-me03-perfect-order-rosas-encouragement-123-088",
-     "usd": 30.1,
+     "usd": 30.42,
      "week": {
-      "usd": 0.7,
-      "percent": 2.4
+      "usd": 1.02,
+      "percent": 3.5
      },
      "history": [
       [
@@ -1874,6 +1983,10 @@
       [
        "2026-12-31",
        30.1
+      ],
+      [
+       "2027-01-01",
+       30.42
       ]
      ]
     }
@@ -1883,8 +1996,11 @@
     "name": "Perfect Order Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/672401/pokemon-me03-perfect-order-perfect-order-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/672401_in_1000x1000.jpg",
-    "usd": 63.79,
-    "week": null,
+    "usd": 65.45,
+    "week": {
+     "usd": 2.45,
+     "percent": 3.9
+    },
     "history": [
      [
       "2026-12-19",
@@ -1909,6 +2025,10 @@
      [
       "2026-12-31",
       63.79
+     ],
+     [
+      "2027-01-01",
+      65.45
      ]
     ]
    },
@@ -1917,7 +2037,7 @@
     "name": "Perfect Order Pokemon Center Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/672404/pokemon-me03-perfect-order-perfect-order-pokemon-center-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/672404_in_1000x1000.jpg",
-    "usd": 105.63,
+    "usd": 105.67,
     "week": null,
     "history": [
      [
@@ -1939,6 +2059,10 @@
      [
       "2026-12-31",
       105.63
+     ],
+     [
+      "2027-01-01",
+      105.67
      ]
     ]
    }
@@ -1956,10 +2080,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/693517_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/693517/pokemon-me04-chaos-rising-mega-greninja-ex-116-086",
-     "usd": 117.36,
+     "usd": 117.56,
      "week": {
-      "usd": 0.66,
-      "percent": 0.6
+      "usd": 0.86,
+      "percent": 0.7
      },
      "history": [
       [
@@ -2029,6 +2153,10 @@
       [
        "2026-12-31",
        117.36
+      ],
+      [
+       "2027-01-01",
+       117.56
       ]
      ]
     },
@@ -2039,10 +2167,10 @@
      "rarity": "Mega Hyper Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/693518_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/693518/pokemon-me04-chaos-rising-mega-greninja-ex-122-086",
-     "usd": 104.97,
+     "usd": 105.13,
      "week": {
-      "usd": 0.97,
-      "percent": 0.9
+      "usd": 1.13,
+      "percent": 1.1
      },
      "history": [
       [
@@ -2112,6 +2240,10 @@
       [
        "2026-12-31",
        104.97
+      ],
+      [
+       "2027-01-01",
+       105.13
       ]
      ]
     },
@@ -2122,10 +2254,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/693465_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/693465/pokemon-me04-chaos-rising-cinccino-ex-119-086",
-     "usd": 33.08,
+     "usd": 33.05,
      "week": {
-      "usd": 0.46,
-      "percent": 1.4
+      "usd": 0.43,
+      "percent": 1.3
      },
      "history": [
       [
@@ -2195,6 +2327,10 @@
       [
        "2026-12-31",
        33.08
+      ],
+      [
+       "2027-01-01",
+       33.05
       ]
      ]
     },
@@ -2205,10 +2341,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/693510_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/693510/pokemon-me04-chaos-rising-mega-dragalge-ex-118-086",
-     "usd": 21.47,
+     "usd": 21.82,
      "week": {
-      "usd": 0.81,
-      "percent": 3.9
+      "usd": 1.16,
+      "percent": 5.6
      },
      "history": [
       [
@@ -2278,6 +2414,10 @@
       [
        "2026-12-31",
        21.47
+      ],
+      [
+       "2027-01-01",
+       21.82
       ]
      ]
     },
@@ -2288,10 +2428,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/693513_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/693513/pokemon-me04-chaos-rising-mega-floette-ex-117-086",
-     "usd": 17.91,
+     "usd": 17.47,
      "week": {
-      "usd": 1.05,
-      "percent": 6.2
+      "usd": 0.61,
+      "percent": 3.6
      },
      "history": [
       [
@@ -2361,6 +2501,10 @@
       [
        "2026-12-31",
        17.91
+      ],
+      [
+       "2027-01-01",
+       17.47
       ]
      ]
     }
@@ -2370,8 +2514,11 @@
     "name": "Chaos Rising Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/684450/pokemon-me04-chaos-rising-chaos-rising-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/684450_in_1000x1000.jpg",
-    "usd": 76.55,
-    "week": null,
+    "usd": 73.8,
+    "week": {
+     "usd": 4.17,
+     "percent": 6.0
+    },
     "history": [
      [
       "2026-12-19",
@@ -2396,6 +2543,10 @@
      [
       "2026-12-31",
       76.55
+     ],
+     [
+      "2027-01-01",
+      73.8
      ]
     ]
    },
@@ -2404,7 +2555,7 @@
     "name": "Chaos Rising Pokemon Center Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/684452/pokemon-me04-chaos-rising-chaos-rising-pokemon-center-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/684452_in_1000x1000.jpg",
-    "usd": 115.8,
+    "usd": 116.23,
     "week": null,
     "history": [
      [
@@ -2426,6 +2577,10 @@
      [
       "2026-12-31",
       115.8
+     ],
+     [
+      "2027-01-01",
+      116.23
      ]
     ]
    }
@@ -2443,10 +2598,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/704873_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/704873/pokemon-me05-pitch-black-mega-darkrai-ex-116-084",
-     "usd": 139.31,
+     "usd": 139.06,
      "week": {
-      "usd": 3.83,
-      "percent": 2.8
+      "usd": 3.58,
+      "percent": 2.6
      },
      "history": [
       [
@@ -2516,6 +2671,10 @@
       [
        "2026-12-31",
        139.31
+      ],
+      [
+       "2027-01-01",
+       139.06
       ]
      ]
     },
@@ -2526,10 +2685,10 @@
      "rarity": "Mega Hyper Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/704877_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/704877/pokemon-me05-pitch-black-mega-darkrai-ex-120-084",
-     "usd": 113.39,
+     "usd": 114.49,
      "week": {
-      "usd": -1.26,
-      "percent": -1.1
+      "usd": -0.16,
+      "percent": -0.1
      },
      "history": [
       [
@@ -2599,6 +2758,10 @@
       [
        "2026-12-31",
        113.39
+      ],
+      [
+       "2027-01-01",
+       114.49
       ]
      ]
     },
@@ -2609,10 +2772,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/704874_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/704874/pokemon-me05-pitch-black-morpeko-ex-117-084",
-     "usd": 55.62,
+     "usd": 52.33,
      "week": {
-      "usd": -2.08,
-      "percent": -3.6
+      "usd": -5.37,
+      "percent": -9.3
      },
      "history": [
       [
@@ -2682,6 +2845,10 @@
       [
        "2026-12-31",
        55.62
+      ],
+      [
+       "2027-01-01",
+       52.33
       ]
      ]
     },
@@ -2692,10 +2859,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/704871_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/704871/pokemon-me05-pitch-black-mega-zeraora-ex-114-084",
-     "usd": 33.65,
+     "usd": 33.03,
      "week": {
-      "usd": 0.1,
-      "percent": 0.3
+      "usd": -0.52,
+      "percent": -1.5
      },
      "history": [
       [
@@ -2765,6 +2932,10 @@
       [
        "2026-12-31",
        33.65
+      ],
+      [
+       "2027-01-01",
+       33.03
       ]
      ]
     },
@@ -2775,10 +2946,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/704872_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/704872/pokemon-me05-pitch-black-mega-chandelure-ex-115-084",
-     "usd": 27.88,
+     "usd": 27.38,
      "week": {
-      "usd": -0.82,
-      "percent": -2.9
+      "usd": -1.32,
+      "percent": -4.6
      },
      "history": [
       [
@@ -2848,6 +3019,10 @@
       [
        "2026-12-31",
        27.88
+      ],
+      [
+       "2027-01-01",
+       27.38
       ]
      ]
     }
@@ -2857,8 +3032,11 @@
     "name": "Pitch Black Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/692947/pokemon-me05-pitch-black-pitch-black-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/692947_in_1000x1000.jpg",
-    "usd": 77.44,
-    "week": null,
+    "usd": 77.7,
+    "week": {
+     "usd": 4.71,
+     "percent": 6.5
+    },
     "history": [
      [
       "2026-12-19",
@@ -2883,6 +3061,10 @@
      [
       "2026-12-31",
       77.44
+     ],
+     [
+      "2027-01-01",
+      77.7
      ]
     ]
    },
@@ -2891,7 +3073,7 @@
     "name": "Pitch Black Pokemon Center Elite Trainer Box (Exclusive)",
     "url": "https://www.tcgplayer.com/product/692949/pokemon-me05-pitch-black-pitch-black-pokemon-center-elite-trainer-box-exclusive",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/692949_in_1000x1000.jpg",
-    "usd": 109.81,
+    "usd": 109.65,
     "week": null,
     "history": [
      [
@@ -2913,6 +3095,10 @@
      [
       "2026-12-31",
       109.81
+     ],
+     [
+      "2027-01-01",
+      109.65
      ]
     ]
    }
@@ -3003,6 +3189,10 @@
       [
        "2026-12-31",
        3658.37
+      ],
+      [
+       "2027-01-01",
+       3658.37
       ]
      ]
     },
@@ -3085,6 +3275,10 @@
       ],
       [
        "2026-12-31",
+       3597.78
+      ],
+      [
+       "2027-01-01",
        3597.78
       ]
      ]
@@ -3169,6 +3363,10 @@
       [
        "2026-12-31",
        2944.79
+      ],
+      [
+       "2027-01-01",
+       2944.79
       ]
      ]
     },
@@ -3179,10 +3377,10 @@
      "rarity": "Classic Collection",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/714386_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/714386/pokemon-me-30th-celebration-classic-collection-lugia",
-     "usd": 130.36,
+     "usd": 132.79,
      "week": {
-      "usd": 14.19,
-      "percent": 12.2
+      "usd": 16.62,
+      "percent": 14.3
      },
      "history": [
       [
@@ -3252,6 +3450,10 @@
       [
        "2026-12-31",
        130.36
+      ],
+      [
+       "2027-01-01",
+       132.79
       ]
      ]
     },
@@ -3262,10 +3464,10 @@
      "rarity": "Classic Collection",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/714372_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/714372/pokemon-me-30th-celebration-classic-collection-charizard",
-     "usd": 124.15,
+     "usd": 128.91,
      "week": {
-      "usd": 4.25,
-      "percent": 3.5
+      "usd": 9.01,
+      "percent": 7.5
      },
      "history": [
       [
@@ -3335,6 +3537,10 @@
       [
        "2026-12-31",
        124.15
+      ],
+      [
+       "2027-01-01",
+       128.91
       ]
      ]
     }
@@ -3344,8 +3550,11 @@
     "name": "30th Celebration Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/704143/pokemon-me-30th-celebration-30th-celebration-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/704143_in_1000x1000.jpg",
-    "usd": 129.03,
-    "week": null,
+    "usd": 128.6,
+    "week": {
+     "usd": -0.53,
+     "percent": -0.4
+    },
     "history": [
      [
       "2026-12-19",
@@ -3370,6 +3579,10 @@
      [
       "2026-12-31",
       129.03
+     ],
+     [
+      "2027-01-01",
+      128.6
      ]
     ]
    },
@@ -3378,7 +3591,7 @@
     "name": "30th Celebration Pokemon Center Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/704144/pokemon-me-30th-celebration-30th-celebration-pokemon-center-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/704144_in_1000x1000.jpg",
-    "usd": 316.42,
+    "usd": 300.9,
     "week": null,
     "history": [
      [
@@ -3400,6 +3613,10 @@
      [
       "2026-12-31",
       316.42
+     ],
+     [
+      "2027-01-01",
+      300.9
      ]
     ]
    }
@@ -3417,10 +3634,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/728061_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/728061/pokemon-me06-delta-reign-mega-rayquaza-ex-138-103",
-     "usd": 243.18,
+     "usd": 259.06,
      "week": {
-      "usd": 5.97,
-      "percent": 2.5
+      "usd": 21.85,
+      "percent": 9.2
      },
      "history": [
       [
@@ -3474,6 +3691,10 @@
       [
        "2026-12-31",
        243.18
+      ],
+      [
+       "2027-01-01",
+       259.06
       ]
      ]
     },
@@ -3484,10 +3705,10 @@
      "rarity": "Mega Hyper Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/728062_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/728062/pokemon-me06-delta-reign-mega-rayquaza-ex-141-103",
-     "usd": 169.55,
+     "usd": 169.02,
      "week": {
-      "usd": 3.58,
-      "percent": 2.2
+      "usd": 3.05,
+      "percent": 1.8
      },
      "history": [
       [
@@ -3541,6 +3762,10 @@
       [
        "2026-12-31",
        169.55
+      ],
+      [
+       "2027-01-01",
+       169.02
       ]
      ]
     },
@@ -3551,10 +3776,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/726574_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/726574/pokemon-me06-delta-reign-raikou-ex",
-     "usd": 90.39,
+     "usd": 86.86,
      "week": {
-      "usd": -3.74,
-      "percent": -4.0
+      "usd": -7.27,
+      "percent": -7.7
      },
      "history": [
       [
@@ -3608,73 +3833,81 @@
       [
        "2026-12-31",
        90.39
+      ],
+      [
+       "2027-01-01",
+       86.86
       ]
      ]
     },
     {
-     "id": 728060,
-     "name": "Mega Golurk ex",
-     "number": "137/103",
+     "id": 727592,
+     "name": "Mega Golisopod ex",
+     "number": "135/103",
      "rarity": "Special Illustration Rare",
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/728060_in_1000x1000.jpg",
-     "url": "https://www.tcgplayer.com/product/728060/pokemon-me06-delta-reign-mega-golurk-ex-137-103",
-     "usd": 28.06,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/727592_in_1000x1000.jpg",
+     "url": "https://www.tcgplayer.com/product/727592/pokemon-me06-delta-reign-mega-golisopod-ex-135-103",
+     "usd": 26.44,
      "week": {
-      "usd": -0.43,
-      "percent": -1.5
+      "usd": 0.76,
+      "percent": 3.0
      },
      "history": [
       [
        "2026-11-07",
-       28.79
+       19.57
       ],
       [
        "2026-11-14",
-       24.7
+       23.49
       ],
       [
        "2026-11-21",
-       29.14
+       26.59
       ],
       [
        "2026-11-28",
-       32.17
+       27.27
       ],
       [
        "2026-12-05",
-       27.25
+       36.04
       ],
       [
        "2026-12-12",
-       27.06
+       29.81
       ],
       [
        "2026-12-19",
-       28.55
+       27.91
       ],
       [
        "2026-12-26",
-       28.49
+       25.68
       ],
       [
        "2026-12-27",
-       28.54
+       25.72
       ],
       [
        "2026-12-28",
-       29.59
+       25.72
       ],
       [
        "2026-12-29",
-       29.17
+       25.69
       ],
       [
        "2026-12-30",
-       29.02
+       25.83
       ],
       [
        "2026-12-31",
-       28.06
+       25.34
+      ],
+      [
+       "2027-01-01",
+       26.44
       ]
      ]
     },
@@ -3685,10 +3918,10 @@
      "rarity": "Special Illustration Rare",
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/726576_in_1000x1000.jpg",
      "url": "https://www.tcgplayer.com/product/726576/pokemon-me06-delta-reign-zinnias-trust-140-103",
-     "usd": 27.33,
+     "usd": 26.15,
      "week": {
-      "usd": 1.3,
-      "percent": 5.0
+      "usd": 0.12,
+      "percent": 0.5
      },
      "history": [
       [
@@ -3742,6 +3975,10 @@
       [
        "2026-12-31",
        27.33
+      ],
+      [
+       "2027-01-01",
+       26.15
       ]
      ]
     }
@@ -3751,8 +3988,11 @@
     "name": "Delta Reign Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/712102/pokemon-me06-delta-reign-delta-reign-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/712102_in_1000x1000.jpg",
-    "usd": 79.62,
-    "week": null,
+    "usd": 79.37,
+    "week": {
+     "usd": 6.69,
+     "percent": 9.2
+    },
     "history": [
      [
       "2026-12-19",
@@ -3777,6 +4017,10 @@
      [
       "2026-12-31",
       79.62
+     ],
+     [
+      "2027-01-01",
+      79.37
      ]
     ]
    },
@@ -3785,7 +4029,7 @@
     "name": "Delta Reign Pokemon Center Elite Trainer Box (Exclusive)",
     "url": "https://www.tcgplayer.com/product/712104/pokemon-me06-delta-reign-delta-reign-pokemon-center-elite-trainer-box-exclusive",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/712104_in_1000x1000.jpg",
-    "usd": 157.71,
+    "usd": 157.9,
     "week": null,
     "history": [
      [
@@ -3807,6 +4051,10 @@
      [
       "2026-12-31",
       157.71
+     ],
+     [
+      "2027-01-01",
+      157.9
      ]
     ]
    }
@@ -3822,8 +4070,11 @@
     "name": "Flowing Fists Elite Trainer Box",
     "url": "https://www.tcgplayer.com/product/735050/pokemon-me07-flowing-fists-flowing-fists-elite-trainer-box",
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/735050_in_1000x1000.jpg",
-    "usd": 70.8,
-    "week": null,
+    "usd": 70.44,
+    "week": {
+     "usd": -1.21,
+     "percent": -1.7
+    },
     "history": [
      [
       "2026-12-19",
@@ -3848,6 +4099,10 @@
      [
       "2026-12-31",
       70.8
+     ],
+     [
+      "2027-01-01",
+      70.44
      ]
     ]
    },
@@ -3877,6 +4132,10 @@
      ],
      [
       "2026-12-31",
+      195.0
+     ],
+     [
+      "2027-01-01",
       195.0
      ]
     ]
